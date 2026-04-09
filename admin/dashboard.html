@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SkyBooker Admin</title>
+    <link rel="stylesheet" href="../css/wireframe.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-sidebar-logo">
+                    <span class="logo-icon" style="background: white; color: var(--accent);">✈</span>
+                    SkyBooker Admin
+                </a>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tổng quan</div>
+                    <a href="dashboard.html" class="admin-nav-link active">
+                        <span class="admin-nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hạ tầng</div>
+                    <a href="airports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🏢</span>
+                        Sân bay
+                    </a>
+                    <a href="aircrafts.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">✈</span>
+                        Máy bay
+                    </a>
+                    <a href="seat-map.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💺</span>
+                        Sơ đồ ghế
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Vận hành</div>
+                    <a href="flights.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🛫</span>
+                        Chuyến bay
+                    </a>
+                    <a href="bookings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📋</span>
+                        Đặt chỗ
+                    </a>
+                    <a href="tickets.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🎫</span>
+                        Vé
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tài chính</div>
+                    <a href="payments.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💳</span>
+                        Thanh toán
+                    </a>
+                    <a href="reports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📈</span>
+                        Báo cáo
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hệ thống</div>
+                    <a href="users.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">👥</span>
+                        Người dùng
+                    </a>
+                    <a href="settings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">⚙</span>
+                        Cài đặt
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost admin-sidebar-toggle">☰</button>
+                    <h2 style="margin: 0; font-size: 18px;">Dashboard</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost">🔔</button>
+                    <div class="dropdown">
+                        <button class="btn btn-ghost dropdown-trigger">👤 Admin ▼</button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">Thông tin tài khoản</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../login.html" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Doanh thu hôm nay</div>
+                        <div class="kpi-value">125.8M</div>
+                        <div class="kpi-change positive">↑ 12.5% so với hôm qua</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Vé bán hôm nay</div>
+                        <div class="kpi-value">89</div>
+                        <div class="kpi-change positive">↑ 8 vé so với hôm qua</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Chuyến bay hôm nay</div>
+                        <div class="kpi-value">24</div>
+                        <div class="kpi-change">18 đã bay • 6 sắp khởi hành</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Tỷ lệ lấp đầy TB</div>
+                        <div class="kpi-value">78%</div>
+                        <div class="kpi-change positive">↑ 5% so với tuần trước</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-lg);">
+                    <!-- Revenue Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <h3 style="margin: 0;">Doanh thu 7 ngày gần nhất</h3>
+                                <select class="form-select" style="width: auto;">
+                                    <option>7 ngày</option>
+                                    <option>30 ngày</option>
+                                    <option>Tháng này</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-placeholder" style="height: 250px;">
+                                <div
+                                    style="display: flex; align-items: flex-end; justify-content: space-around; height: 180px; padding: 0 20px;">
+                                    <div
+                                        style="width: 40px; background: var(--border-color); height: 60%; border-radius: 4px 4px 0 0;">
+                                    </div>
+                                    <div
+                                        style="width: 40px; background: var(--border-color); height: 75%; border-radius: 4px 4px 0 0;">
+                                    </div>
+                                    <div
+                                        style="width: 40px; background: var(--border-color); height: 50%; border-radius: 4px 4px 0 0;">
+                                    </div>
+                                    <div
+                                        style="width: 40px; background: var(--border-color); height: 85%; border-radius: 4px 4px 0 0;">
+                                    </div>
+                                    <div
+                                        style="width: 40px; background: var(--border-color); height: 70%; border-radius: 4px 4px 0 0;">
+                                    </div>
+                                    <div
+                                        style="width: 40px; background: var(--border-color); height: 90%; border-radius: 4px 4px 0 0;">
+                                    </div>
+                                    <div
+                                        style="width: 40px; background: var(--accent); height: 95%; border-radius: 4px 4px 0 0;">
+                                    </div>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-around; margin-top: 8px; font-size: 12px; color: var(--text-muted);">
+                                    <span>T2</span>
+                                    <span>T3</span>
+                                    <span>T4</span>
+                                    <span>T5</span>
+                                    <span>T6</span>
+                                    <span>T7</span>
+                                    <span>CN</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 style="margin: 0;">Thống kê nhanh</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                                <div
+                                    style="display: flex; justify-content: space-between; padding: var(--space-sm); background: var(--bg-light); border-radius: var(--radius-sm);">
+                                    <span>Booking pending</span>
+                                    <span class="badge badge-warning">12</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; padding: var(--space-sm); background: var(--bg-light); border-radius: var(--radius-sm);">
+                                    <span>Chuyến bay sắp khởi hành</span>
+                                    <span class="badge badge-info">6</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; padding: var(--space-sm); background: var(--bg-light); border-radius: var(--radius-sm);">
+                                    <span>Hoàn tiền chờ duyệt</span>
+                                    <span class="badge badge-error">3</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; padding: var(--space-sm); background: var(--bg-light); border-radius: var(--radius-sm);">
+                                    <span>Máy bay bảo trì</span>
+                                    <span class="badge">2</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; padding: var(--space-sm); background: var(--bg-light); border-radius: var(--radius-sm);">
+                                    <span>Người dùng mới hôm nay</span>
+                                    <span class="badge badge-success">15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-top: var(--space-lg);">
+                    <!-- Recent Bookings -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <h3 style="margin: 0;">Đặt chỗ gần đây</h3>
+                                <a href="bookings.html" class="btn btn-sm btn-ghost">Xem tất cả →</a>
+                            </div>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <div class="table-container" style="border: none; border-radius: 0;">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>PNR</th>
+                                            <th>Chuyến bay</th>
+                                            <th>Khách hàng</th>
+                                            <th>Trạng thái</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="font-mono">VN7X9K</td>
+                                            <td>VN123 (HAN→SGN)</td>
+                                            <td>Nguyen Van A</td>
+                                            <td><span class="badge badge-success">Confirmed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-mono">VN8K2M</td>
+                                            <td>VN456 (SGN→DAD)</td>
+                                            <td>Tran Thi B</td>
+                                            <td><span class="badge badge-warning">Pending</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-mono">VN3L5P</td>
+                                            <td>VN789 (DAD→HAN)</td>
+                                            <td>Le Van C</td>
+                                            <td><span class="badge badge-success">Confirmed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-mono">VN9Q8R</td>
+                                            <td>VN321 (HAN→PQC)</td>
+                                            <td>Pham Thi D</td>
+                                            <td><span class="badge badge-warning">Pending</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Routes -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <h3 style="margin: 0;">Tuyến bay phổ biến</h3>
+                                <span class="text-sm text-muted">Tháng này</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                        <span>HAN → SGN</span>
+                                        <span class="font-medium">1,250 vé</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 100%; height: 100%; background: var(--accent);"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                        <span>SGN → HAN</span>
+                                        <span class="font-medium">1,180 vé</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 94%; height: 100%; background: var(--accent);"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                        <span>HAN → DAD</span>
+                                        <span class="font-medium">890 vé</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 71%; height: 100%; background: var(--accent);"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                        <span>SGN → DAD</span>
+                                        <span class="font-medium">756 vé</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 60%; height: 100%; background: var(--accent);"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                        <span>HAN → PQC</span>
+                                        <span class="font-medium">520 vé</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 42%; height: 100%; background: var(--accent);"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Flights -->
+                <div class="card" style="margin-top: var(--space-lg);">
+                    <div class="card-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="margin: 0;">Chuyến bay sắp khởi hành</h3>
+                            <a href="flights.html" class="btn btn-sm btn-ghost">Xem tất cả →</a>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-container" style="border: none; border-radius: 0;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Số hiệu</th>
+                                        <th>Tuyến</th>
+                                        <th>Khởi hành</th>
+                                        <th>Máy bay</th>
+                                        <th>Đã bán</th>
+                                        <th>Load Factor</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="font-medium">VN123</td>
+                                        <td>HAN → SGN</td>
+                                        <td>14:30 (trong 45 phút)</td>
+                                        <td>Airbus A321 (VN-A868)</td>
+                                        <td>165/180</td>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <div
+                                                    style="width: 60px; height: 6px; background: var(--bg-gray); border-radius: 3px; overflow: hidden;">
+                                                    <div style="width: 92%; height: 100%; background: #2E7D32;"></div>
+                                                </div>
+                                                <span class="text-sm">92%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-success">Đúng giờ</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-medium">VN456</td>
+                                        <td>SGN → DAD</td>
+                                        <td>15:00 (trong 75 phút)</td>
+                                        <td>Boeing 787-9 (VN-A866)</td>
+                                        <td>210/274</td>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <div
+                                                    style="width: 60px; height: 6px; background: var(--bg-gray); border-radius: 3px; overflow: hidden;">
+                                                    <div style="width: 77%; height: 100%; background: #FF9800;"></div>
+                                                </div>
+                                                <span class="text-sm">77%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-success">Đúng giờ</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-medium">VN789</td>
+                                        <td>DAD → HAN</td>
+                                        <td>16:30 (trong 2h 45p)</td>
+                                        <td>Airbus A350 (VN-A891)</td>
+                                        <td>280/305</td>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <div
+                                                    style="width: 60px; height: 6px; background: var(--bg-gray); border-radius: 3px; overflow: hidden;">
+                                                    <div style="width: 92%; height: 100%; background: #2E7D32;"></div>
+                                                </div>
+                                                <span class="text-sm">92%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-warning">Delay 15p</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="admin-overlay"></div>
+
+    <script src="../js/wireframe.js"></script>
+</body>
+
+</html>

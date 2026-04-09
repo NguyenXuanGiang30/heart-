@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý thanh toán - SkyBooker Admin</title>
+    <link rel="stylesheet" href="../css/wireframe.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-sidebar-logo">
+                    <span class="logo-icon" style="background: white; color: var(--accent);">✈</span>
+                    SkyBooker Admin
+                </a>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tổng quan</div>
+                    <a href="dashboard.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hạ tầng</div>
+                    <a href="airports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🏢</span>
+                        Sân bay
+                    </a>
+                    <a href="aircrafts.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">✈</span>
+                        Máy bay
+                    </a>
+                    <a href="seat-map.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💺</span>
+                        Sơ đồ ghế
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Vận hành</div>
+                    <a href="flights.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🛫</span>
+                        Chuyến bay
+                    </a>
+                    <a href="bookings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📋</span>
+                        Đặt chỗ
+                    </a>
+                    <a href="tickets.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🎫</span>
+                        Vé
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tài chính</div>
+                    <a href="payments.html" class="admin-nav-link active">
+                        <span class="admin-nav-icon">💳</span>
+                        Thanh toán
+                    </a>
+                    <a href="reports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📈</span>
+                        Báo cáo
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hệ thống</div>
+                    <a href="users.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">👥</span>
+                        Người dùng
+                    </a>
+                    <a href="settings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">⚙</span>
+                        Cài đặt
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost admin-sidebar-toggle">☰</button>
+                    <h2 style="margin: 0; font-size: 18px;">Quản lý thanh toán</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost">🔔</button>
+                    <div class="dropdown">
+                        <button class="btn btn-ghost dropdown-trigger">👤 Admin ▼</button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">Thông tin tài khoản</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../login.html" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Page Header -->
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+                    <div>
+                        <h1 style="margin: 0 0 var(--space-xs);">Lịch sử thanh toán</h1>
+                        <p class="text-muted" style="margin: 0;">Theo dõi tất cả giao dịch thanh toán</p>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Doanh thu hôm nay</div>
+                        <div class="kpi-value">125.8M</div>
+                        <div class="kpi-change positive">↑ 12.5%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Giao dịch thành công</div>
+                        <div class="kpi-value" style="color: #2E7D32;">85</div>
+                        <div class="kpi-change">96.6%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Hoàn tiền</div>
+                        <div class="kpi-value" style="color: #FF9800;">3</div>
+                        <div class="kpi-change">8.450.000₫</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Chờ xử lý</div>
+                        <div class="kpi-value" style="color: #D32F2F;">2</div>
+                        <div class="kpi-change">Hoàn tiền pending</div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs" style="margin-bottom: var(--space-lg);">
+                    <button class="tab active">Tất cả</button>
+                    <button class="tab">Thành công</button>
+                    <button class="tab">Chờ thanh toán</button>
+                    <button class="tab">Hoàn tiền</button>
+                    <button class="tab">Thất bại</button>
+                </div>
+
+                <!-- Filters -->
+                <div class="card" style="margin-bottom: var(--space-lg);">
+                    <div class="card-body">
+                        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: flex-end;">
+                            <div class="form-group" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                                <label class="form-label">Tìm kiếm</label>
+                                <input type="text" class="form-input" placeholder="Mã GD, PNR, tên khách hàng...">
+                            </div>
+                            <div class="form-group" style="width: 150px; margin-bottom: 0;">
+                                <label class="form-label">Phương thức</label>
+                                <select class="form-select">
+                                    <option selected>Tất cả</option>
+                                    <option>VNPay</option>
+                                    <option>Visa/MC</option>
+                                    <option>Chuyển khoản</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="width: 140px; margin-bottom: 0;">
+                                <label class="form-label">Từ ngày</label>
+                                <input type="date" class="form-input" value="2026-01-01">
+                            </div>
+                            <div class="form-group" style="width: 140px; margin-bottom: 0;">
+                                <label class="form-label">Đến ngày</label>
+                                <input type="date" class="form-input" value="2026-01-20">
+                            </div>
+                            <button class="btn btn-secondary">Lọc</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payments Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="text-sm">Tổng: <strong>1,256 giao dịch</strong> • <strong>1.85 tỷ
+                                    VNĐ</strong></span>
+                            <button class="btn btn-sm btn-outline">📥 Xuất báo cáo</button>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-container" style="border: none; border-radius: 0;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Mã giao dịch</th>
+                                        <th>PNR</th>
+                                        <th>Khách hàng</th>
+                                        <th>Số tiền</th>
+                                        <th>Phương thức</th>
+                                        <th>Thời gian</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="font-mono">TXN20260120001</span></td>
+                                        <td><span class="font-mono font-bold">VN7X9K</span></td>
+                                        <td>
+                                            <div>Nguyen Van A</div>
+                                            <div class="text-xs text-muted">nguyenvana@gmail.com</div>
+                                        </td>
+                                        <td class="font-medium">1.650.000₫</td>
+                                        <td>
+                                            <span class="badge badge-info">VNPay</span>
+                                        </td>
+                                        <td>
+                                            <div>15/01/2026</div>
+                                            <div class="text-xs text-muted">10:35:22</div>
+                                        </td>
+                                        <td><span class="badge badge-success">Thành công</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-mono">TXN20260120002</span></td>
+                                        <td><span class="font-mono font-bold">VN8K2M</span></td>
+                                        <td>
+                                            <div>Tran Thi B</div>
+                                            <div class="text-xs text-muted">tranthib@gmail.com</div>
+                                        </td>
+                                        <td class="font-medium">3.200.000₫</td>
+                                        <td>
+                                            <span class="badge">Visa</span>
+                                        </td>
+                                        <td>
+                                            <div>18/01/2026</div>
+                                            <div class="text-xs text-muted">14:20:15</div>
+                                        </td>
+                                        <td><span class="badge badge-warning">Chờ TT</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-mono">TXN20260120003</span></td>
+                                        <td><span class="font-mono font-bold">VN3L5P</span></td>
+                                        <td>
+                                            <div>Le Van C</div>
+                                            <div class="text-xs text-muted">levanc@gmail.com</div>
+                                        </td>
+                                        <td class="font-medium">2.100.000₫</td>
+                                        <td>
+                                            <span class="badge badge-info">VNPay</span>
+                                        </td>
+                                        <td>
+                                            <div>17/01/2026</div>
+                                            <div class="text-xs text-muted">09:15:08</div>
+                                        </td>
+                                        <td><span class="badge badge-success">Thành công</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-mono">TXN20260120004</span></td>
+                                        <td><span class="font-mono font-bold">VN9Q8R</span></td>
+                                        <td>
+                                            <div>Pham Thi D</div>
+                                            <div class="text-xs text-muted">phamthid@yahoo.com</div>
+                                        </td>
+                                        <td class="font-medium">5.400.000₫</td>
+                                        <td>
+                                            <span class="badge">Mastercard</span>
+                                        </td>
+                                        <td>
+                                            <div>16/01/2026</div>
+                                            <div class="text-xs text-muted">22:45:33</div>
+                                        </td>
+                                        <td><span class="badge badge-success">Thành công</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                        </td>
+                                    </tr>
+                                    <tr style="background: #FFF3E0;">
+                                        <td><span class="font-mono">TXN20260120005</span></td>
+                                        <td><span class="font-mono font-bold">VN5R3T</span></td>
+                                        <td>
+                                            <div>Hoang Van E</div>
+                                            <div class="text-xs text-muted">hoangvane@gmail.com</div>
+                                        </td>
+                                        <td class="font-medium" style="color: #FF9800;">-2.800.000₫</td>
+                                        <td>
+                                            <span class="badge badge-info">VNPay</span>
+                                        </td>
+                                        <td>
+                                            <div>19/01/2026</div>
+                                            <div class="text-xs text-muted">16:30:00</div>
+                                        </td>
+                                        <td><span class="badge badge-warning">Hoàn tiền</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                            <button class="btn btn-sm btn-ghost">✓</button>
+                                        </td>
+                                    </tr>
+                                    <tr style="background: #FFEBEE;">
+                                        <td><span class="font-mono">TXN20260120006</span></td>
+                                        <td><span class="font-mono font-bold">VN6X4N</span></td>
+                                        <td>
+                                            <div>Dao Van F</div>
+                                            <div class="text-xs text-muted">daovanf@hotmail.com</div>
+                                        </td>
+                                        <td class="font-medium">1.450.000₫</td>
+                                        <td>
+                                            <span class="badge badge-info">VNPay</span>
+                                        </td>
+                                        <td>
+                                            <div>19/01/2026</div>
+                                            <div class="text-xs text-muted">11:20:45</div>
+                                        </td>
+                                        <td><span class="badge badge-error">Thất bại</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer"
+                        style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="text-sm text-muted">Hiển thị 6 / 1,256 giao dịch</span>
+                        <div class="pagination">
+                            <button class="pagination-btn" disabled>←</button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">3</button>
+                            <button class="pagination-btn">...</button>
+                            <button class="pagination-btn">126</button>
+                            <button class="pagination-btn">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="admin-overlay"></div>
+    <script src="../js/wireframe.js"></script>
+</body>
+
+</html>

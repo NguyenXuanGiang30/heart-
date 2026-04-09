@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết đặt chỗ - SkyBooker</title>
+    <link rel="stylesheet" href="css/wireframe.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✈</span>
+                SkyBooker
+            </a>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Trang chủ</a>
+                <a href="search-results.html" class="nav-link">Tìm chuyến bay</a>
+                <a href="my-bookings.html" class="nav-link active">Quản lý đặt chỗ</a>
+                <a href="check-in.html" class="nav-link">Check-in Online</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-ghost">👤 Nguyễn Văn A</button>
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="page-header">
+            <div class="container">
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <a href="my-bookings.html" class="btn btn-ghost">← Quay lại</a>
+                    <div>
+                        <h1 class="page-title" style="margin-bottom: 0;">Chi tiết đặt chỗ</h1>
+                        <p class="page-subtitle">Mã đặt chỗ: <strong class="font-mono">VN7X9K</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div style="display: flex; gap: var(--space-xl); flex-wrap: wrap;">
+                    <!-- Booking Details -->
+                    <div style="flex: 1; min-width: 300px;">
+                        <!-- Status Card -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-body">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+                                    <div>
+                                        <span class="badge badge-success" style="font-size: 14px; padding: 8px 16px;">✓
+                                            Đã xác nhận</span>
+                                        <p class="text-sm text-muted" style="margin: var(--space-sm) 0 0;">Đặt ngày
+                                            15/01/2026 lúc 10:30</p>
+                                    </div>
+                                    <div style="display: flex; gap: var(--space-sm);">
+                                        <button class="btn btn-ghost btn-sm">📧 Gửi lại vé</button>
+                                        <button class="btn btn-ghost btn-sm">📥 Tải PDF</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Flight Details -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">✈ Thông tin chuyến bay</h3>
+                            </div>
+                            <div class="card-body">
+                                <div
+                                    style="display: flex; align-items: center; gap: var(--space-xl); padding: var(--space-lg); background: var(--bg-light); border-radius: var(--radius-md);">
+                                    <div>
+                                        <div class="font-bold" style="font-size: 28px;">06:00</div>
+                                        <div class="font-medium">Hà Nội</div>
+                                        <div class="text-sm text-muted">HAN - Sân bay Nội Bài</div>
+                                    </div>
+                                    <div style="flex: 1; text-align: center;">
+                                        <div
+                                            style="display: flex; align-items: center; gap: 4px; justify-content: center;">
+                                            <div
+                                                style="width: 10px; height: 10px; background: var(--accent); border-radius: 50%;">
+                                            </div>
+                                            <div style="flex: 1; height: 2px; background: var(--border-color);"></div>
+                                            <div style="font-size: 24px;">✈</div>
+                                            <div style="flex: 1; height: 2px; background: var(--border-color);"></div>
+                                            <div
+                                                style="width: 10px; height: 10px; background: var(--accent); border-radius: 50%;">
+                                            </div>
+                                        </div>
+                                        <div class="text-sm text-muted" style="margin-top: var(--space-sm);">2 giờ 10
+                                            phút • Bay thẳng</div>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div class="font-bold" style="font-size: 28px;">08:10</div>
+                                        <div class="font-medium">TP. Hồ Chí Minh</div>
+                                        <div class="text-sm text-muted">SGN - Sân bay Tân Sơn Nhất</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); margin-top: var(--space-lg);">
+                                    <div>
+                                        <div class="text-xs text-muted">Ngày bay</div>
+                                        <div class="font-medium">Thứ 2, 20/01/2026</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-muted">Số hiệu chuyến bay</div>
+                                        <div class="font-medium">VN123</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-muted">Loại máy bay</div>
+                                        <div class="font-medium">Airbus A321</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-muted">Trạng thái</div>
+                                        <div class="font-medium text-success">Đúng giờ</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Passengers -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-header">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <h3 style="margin: 0;">👥 Hành khách</h3>
+                                    <span class="text-sm text-muted">1 hành khách</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div
+                                    style="display: flex; gap: var(--space-lg); padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                                    <div
+                                        style="width: 48px; height: 48px; background: var(--bg-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+                                        👤</div>
+                                    <div style="flex: 1;">
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                            <div>
+                                                <div class="font-bold" style="font-size: 16px;">Ông NGUYEN VAN ANH</div>
+                                                <div class="text-sm text-muted">Người lớn • Sinh: 15/05/1990</div>
+                                            </div>
+                                            <span class="badge badge-info">Vé đã xuất</span>
+                                        </div>
+
+                                        <div
+                                            style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px dashed var(--border-color);">
+                                            <div>
+                                                <div class="text-xs text-muted">Số vé</div>
+                                                <div class="font-mono text-sm">738-2401200001</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-xs text-muted">Ghế ngồi</div>
+                                                <div class="font-medium">10A <span class="text-muted">(Cửa sổ)</span>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="text-xs text-muted">Hạng ghế</div>
+                                                <div class="font-medium">Economy</div>
+                                            </div>
+                                        </div>
+
+                                        <div
+                                            style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); margin-top: var(--space-sm);">
+                                            <div>
+                                                <div class="text-xs text-muted">CCCD</div>
+                                                <div class="text-sm">001090123456</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-xs text-muted">Hành lý xách tay</div>
+                                                <div class="text-sm">7 kg</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-xs text-muted">Hành lý ký gửi</div>
+                                                <div class="text-sm">30 kg</div>
+                                            </div>
+                                        </div>
+
+                                        <div style="margin-top: var(--space-md);">
+                                            <a href="#" class="btn btn-sm btn-outline"
+                                                data-modal="change-seat-modal">Đổi ghế</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Services -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">🧳 Dịch vụ bổ sung</h3>
+                            </div>
+                            <div class="card-body">
+                                <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm); background: var(--bg-light); border-radius: var(--radius-sm);">
+                                        <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                            <span>🧳</span>
+                                            <span>Hành lý ký gửi +30kg</span>
+                                        </div>
+                                        <span>350.000₫</span>
+                                    </div>
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm); background: var(--bg-light); border-radius: var(--radius-sm);">
+                                        <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                            <span>🛡</span>
+                                            <span>Bảo hiểm du lịch</span>
+                                        </div>
+                                        <span>50.000₫</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-block" style="margin-top: var(--space-md);">+ Thêm
+                                    dịch vụ</button>
+                            </div>
+                        </div>
+
+                        <!-- Payment -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <h3 style="margin: 0;">💳 Thanh toán</h3>
+                                    <span class="badge badge-success">Đã thanh toán</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div
+                                    style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                                    <span class="text-secondary">Giá vé (1 × 1.200.000₫)</span>
+                                    <span>1.200.000₫</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                                    <span class="text-secondary">Thuế & phí sân bay</span>
+                                    <span>150.000₫</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                                    <span class="text-secondary">Hành lý ký gửi</span>
+                                    <span>350.000₫</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                                    <span class="text-secondary">Bảo hiểm</span>
+                                    <span>50.000₫</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm); color: #2E7D32;">
+                                    <span>Giảm giá (NEWYEAR2026)</span>
+                                    <span>-100.000₫</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--border-color);">
+                                    <span>Tổng cộng</span>
+                                    <span>1.650.000₫</span>
+                                </div>
+                                <div class="text-xs text-muted" style="margin-top: var(--space-md);">
+                                    Phương thức: VNPay - Vietcombank<br>
+                                    Mã giao dịch: VNPAY2026012000123456<br>
+                                    Thời gian: 15/01/2026 10:35:22
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Actions -->
+                    <div style="width: 320px; flex-shrink: 0;">
+                        <!-- Check-in Card -->
+                        <div class="card" style="margin-bottom: var(--space-lg); border: 2px solid var(--accent);">
+                            <div class="card-body" style="text-align: center;">
+                                <div style="font-size: 48px; margin-bottom: var(--space-md);">✓</div>
+                                <h3 style="margin-bottom: var(--space-sm);">Check-in Online</h3>
+                                <p class="text-sm text-muted" style="margin-bottom: var(--space-md);">Check-in mở từ 24h
+                                    đến 1h trước giờ khởi hành</p>
+                                <a href="check-in.html" class="btn btn-primary btn-lg btn-block">Check-in ngay</a>
+                                <p class="text-xs text-muted" style="margin-top: var(--space-sm);">Mở lúc: 19/01/2026
+                                    06:00</p>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">Thao tác</h3>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-secondary btn-block" style="margin-bottom: var(--space-sm);">📥
+                                    Tải vé điện tử</button>
+                                <button class="btn btn-secondary btn-block" style="margin-bottom: var(--space-sm);">📧
+                                    Gửi vé qua email</button>
+                                <button class="btn btn-outline btn-block" style="margin-bottom: var(--space-sm);"
+                                    data-modal="change-seat-modal">🪑 Đổi ghế</button>
+                                <button class="btn btn-outline btn-block" style="margin-bottom: var(--space-sm);">📝 Sửa
+                                    thông tin liên hệ</button>
+                                <button class="btn btn-ghost btn-block" style="color: #D32F2F;"
+                                    data-modal="cancel-modal">❌ Hủy đặt chỗ</button>
+                            </div>
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">📞 Thông tin liên hệ</h3>
+                            </div>
+                            <div class="card-body">
+                                <div style="margin-bottom: var(--space-md);">
+                                    <div class="text-xs text-muted">Email</div>
+                                    <div>nguyenvana@gmail.com</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Số điện thoại</div>
+                                    <div>0912 345 678</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Important Notes -->
+                        <div class="alert alert-info">
+                            <div class="alert-icon">ℹ️</div>
+                            <div class="alert-content">
+                                <div class="alert-title">Lưu ý</div>
+                                <ul class="text-sm" style="margin: var(--space-sm) 0 0; padding-left: 16px;">
+                                    <li>Có mặt tại sân bay trước 2 tiếng</li>
+                                    <li>Mang theo giấy tờ tùy thân gốc</li>
+                                    <li>Kiểm tra kỹ hành lý trước khi bay</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Change Seat Modal -->
+    <div class="modal-overlay" id="change-seat-modal">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Đổi ghế ngồi</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <p>Chọn ghế mới cho hành khách <strong>NGUYEN VAN ANH</strong></p>
+                <p class="text-sm text-muted">Ghế hiện tại: <strong>10A</strong></p>
+
+                <div
+                    style="background: var(--bg-light); padding: var(--space-md); border-radius: var(--radius-md); margin: var(--space-md) 0;">
+                    <div class="text-center text-sm text-muted" style="margin-bottom: var(--space-sm);">Sơ đồ ghế (các
+                        ghế trống)</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); justify-content: center;">
+                        <button class="btn btn-sm btn-outline">9A</button>
+                        <button class="btn btn-sm btn-outline">9C</button>
+                        <button class="btn btn-sm btn-outline">9D</button>
+                        <button class="btn btn-sm btn-primary">10C</button>
+                        <button class="btn btn-sm btn-outline">11B</button>
+                        <button class="btn btn-sm btn-outline">11C</button>
+                        <button class="btn btn-sm btn-outline">12A</button>
+                        <button class="btn btn-sm btn-outline">12B</button>
+                    </div>
+                </div>
+
+                <div class="alert alert-info" style="margin-bottom: 0;">
+                    <div class="alert-icon">ℹ️</div>
+                    <div class="alert-content">
+                        <div class="text-sm">Đổi ghế miễn phí nếu còn ghế trống cùng hạng.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Hủy</button>
+                <button class="btn btn-primary">Xác nhận đổi ghế</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Modal -->
+    <div class="modal-overlay" id="cancel-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Xác nhận hủy đặt chỗ</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn hủy đặt chỗ <strong>VN7X9K</strong>?</p>
+
+                <div
+                    style="background: var(--bg-light); padding: var(--space-md); border-radius: var(--radius-md); margin: var(--space-md) 0;">
+                    <div class="text-sm font-medium" style="margin-bottom: var(--space-sm);">Chi tiết hoàn tiền:</div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                        <span class="text-sm">Tổng đã thanh toán</span>
+                        <span>1.650.000₫</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                        <span class="text-sm">Phí hủy vé (20%)</span>
+                        <span style="color: #D32F2F;">-330.000₫</span>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; font-weight: 700; padding-top: var(--space-sm); border-top: 1px solid var(--border-color);">
+                        <span>Số tiền hoàn lại</span>
+                        <span style="color: #2E7D32;">1.320.000₫</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Lý do hủy</label>
+                    <select class="form-select">
+                        <option>Thay đổi kế hoạch</option>
+                        <option>Tìm được giá tốt hơn</option>
+                        <option>Lý do cá nhân</option>
+                        <option>Khác</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Đóng</button>
+                <button class="btn" style="background: #D32F2F; color: white;">Xác nhận hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                © 2026 SkyBooker. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/wireframe.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - SkyBooker</title>
+    <link rel="stylesheet" href="css/wireframe.css">
+</head>
+
+<body style="background: var(--bg-gray);">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✈</span>
+                SkyBooker
+            </a>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Trang chủ</a>
+                <a href="search-results.html" class="nav-link">Tìm chuyến bay</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-outline">Đăng nhập</a>
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main" style="padding: var(--space-xl) 0;">
+        <div class="container">
+            <div class="card" style="max-width: 550px; margin: 0 auto;">
+                <div class="card-body" style="padding: var(--space-xl);">
+                    <div style="text-align: center; margin-bottom: var(--space-xl);">
+                        <div style="font-size: 48px; margin-bottom: var(--space-md);">✈</div>
+                        <h1 style="font-size: 24px; margin-bottom: var(--space-xs);">Tạo tài khoản</h1>
+                        <p class="text-muted">Đăng ký để đặt vé nhanh hơn và quản lý chuyến bay</p>
+                    </div>
+
+                    <form action="login.html" method="GET">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Họ <span style="color: #D32F2F;">*</span></label>
+                                <input type="text" class="form-input" placeholder="Nguyễn" value="Nguyễn" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tên <span style="color: #D32F2F;">*</span></label>
+                                <input type="text" class="form-input" placeholder="Văn A" value="Văn Anh" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email <span style="color: #D32F2F;">*</span></label>
+                            <input type="email" class="form-input" placeholder="email@example.com"
+                                value="nguyenvana@gmail.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Số điện thoại <span style="color: #D32F2F;">*</span></label>
+                            <input type="tel" class="form-input" placeholder="0912 345 678" value="0912345678" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Mật khẩu <span style="color: #D32F2F;">*</span></label>
+                            <input type="password" class="form-input" placeholder="Tối thiểu 8 ký tự"
+                                value="password123" required>
+                            <div class="form-hint">Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ và số</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Xác nhận mật khẩu <span style="color: #D32F2F;">*</span></label>
+                            <input type="password" class="form-input" placeholder="Nhập lại mật khẩu"
+                                value="password123" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-check" style="align-items: flex-start;">
+                                <input type="checkbox" checked required style="margin-top: 4px;">
+                                <span class="text-sm">
+                                    Tôi đồng ý với <a href="#" style="text-decoration: underline;">Điều khoản sử
+                                        dụng</a>
+                                    và <a href="#" style="text-decoration: underline;">Chính sách bảo mật</a> của
+                                    SkyBooker
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-check">
+                                <input type="checkbox" checked>
+                                <span class="text-sm">Nhận thông báo về khuyến mãi và ưu đãi</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            Đăng ký
+                        </button>
+                    </form>
+
+                    <div style="text-align: center; margin: var(--space-lg) 0;">
+                        <div style="display: flex; align-items: center; gap: var(--space-md);">
+                            <div style="flex: 1; height: 1px; background: var(--border-color);"></div>
+                            <span class="text-sm text-muted">hoặc đăng ký với</span>
+                            <div style="flex: 1; height: 1px; background: var(--border-color);"></div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: var(--space-md);">
+                        <button class="btn btn-outline" style="flex: 1;">
+                            <span style="margin-right: 8px;">G</span> Google
+                        </button>
+                        <button class="btn btn-outline" style="flex: 1;">
+                            <span style="margin-right: 8px;">f</span> Facebook
+                        </button>
+                    </div>
+
+                    <div style="text-align: center; margin-top: var(--space-xl);">
+                        <p class="text-sm text-muted">
+                            Đã có tài khoản?
+                            <a href="login.html" style="font-weight: 600;">Đăng nhập</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: transparent; padding: var(--space-lg) 0; text-align: center;">
+        <div class="container">
+            <p class="text-sm text-muted">© 2026 SkyBooker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/wireframe.js"></script>
+</body>
+
+</html>

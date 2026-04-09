@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt chỗ của tôi - SkyBooker</title>
+    <link rel="stylesheet" href="css/wireframe.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✈</span>
+                SkyBooker
+            </a>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Trang chủ</a>
+                <a href="search-results.html" class="nav-link">Tìm chuyến bay</a>
+                <a href="my-bookings.html" class="nav-link active">Quản lý đặt chỗ</a>
+                <a href="check-in.html" class="nav-link">Check-in Online</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="dropdown">
+                    <button class="btn btn-ghost dropdown-trigger">👤 Nguyễn Văn A ▼</button>
+                    <div class="dropdown-menu">
+                        <a href="profile.html" class="dropdown-item">👤 Thông tin cá nhân</a>
+                        <a href="my-bookings.html" class="dropdown-item">📋 Đặt chỗ của tôi</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-item">🚪 Đăng xuất</a>
+                    </div>
+                </div>
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">Đặt chỗ của tôi</h1>
+                <p class="page-subtitle">Quản lý tất cả các chuyến bay đã đặt</p>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <!-- Quick Lookup -->
+                <div class="card" style="margin-bottom: var(--space-xl);">
+                    <div class="card-body">
+                        <div style="display: flex; gap: var(--space-md); align-items: flex-end; flex-wrap: wrap;">
+                            <div class="form-group" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                                <label class="form-label">Tra cứu nhanh bằng mã PNR</label>
+                                <input type="text" class="form-input" placeholder="Nhập mã đặt chỗ (VD: ABC123)">
+                            </div>
+                            <button class="btn btn-primary">Tra cứu</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="upcoming">Sắp tới (2)</button>
+                        <button class="tab" data-tab="past">Đã bay (5)</button>
+                        <button class="tab" data-tab="cancelled">Đã hủy (1)</button>
+                    </div>
+
+                    <!-- Upcoming Bookings -->
+                    <div class="tab-content active" id="upcoming">
+                        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                            <!-- Booking 1 -->
+                            <div class="card">
+                                <div class="card-body">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-lg); flex-wrap: wrap; gap: var(--space-md);">
+                                        <div>
+                                            <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                                <span class="badge badge-success">Đã xác nhận</span>
+                                                <span class="text-sm text-muted">Đặt ngày 15/01/2026</span>
+                                            </div>
+                                            <div style="margin-top: var(--space-sm);">
+                                                <span class="text-sm text-muted">Mã đặt chỗ:</span>
+                                                <span class="font-bold font-mono"
+                                                    style="font-size: 18px; margin-left: var(--space-sm);">VN7X9K</span>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; gap: var(--space-sm);">
+                                            <a href="check-in.html" class="btn btn-primary btn-sm">Check-in</a>
+                                            <a href="booking-detail.html" class="btn btn-secondary btn-sm">Chi tiết</a>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-md); background: var(--bg-light); border-radius: var(--radius-md);">
+                                        <div>
+                                            <div class="font-bold" style="font-size: 20px;">06:00</div>
+                                            <div class="text-sm">Hà Nội (HAN)</div>
+                                        </div>
+                                        <div style="flex: 1; text-align: center;">
+                                            <div class="text-xs text-muted">2h 10m • VN123</div>
+                                            <div
+                                                style="display: flex; align-items: center; gap: 4px; justify-content: center; margin: 4px 0;">
+                                                <div style="flex: 1; height: 1px; background: var(--border-color);">
+                                                </div>
+                                                <div>✈</div>
+                                                <div style="flex: 1; height: 1px; background: var(--border-color);">
+                                                </div>
+                                            </div>
+                                            <div class="text-sm font-medium">Thứ 2, 20/01/2026</div>
+                                        </div>
+                                        <div style="text-align: right;">
+                                            <div class="font-bold" style="font-size: 20px;">08:10</div>
+                                            <div class="text-sm">TP.HCM (SGN)</div>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="display: flex; justify-content: space-between; margin-top: var(--space-md); flex-wrap: wrap; gap: var(--space-md);">
+                                        <div>
+                                            <span class="text-sm text-muted">Hành khách:</span>
+                                            <span class="text-sm">1 Người lớn (NGUYEN VAN ANH - Ghế 10A)</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-sm text-muted">Tổng tiền:</span>
+                                            <span class="font-bold">1.650.000₫</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Booking 2 -->
+                            <div class="card">
+                                <div class="card-body">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-lg); flex-wrap: wrap; gap: var(--space-md);">
+                                        <div>
+                                            <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                                <span class="badge badge-warning">Chờ thanh toán</span>
+                                                <span class="text-sm text-muted">Đặt ngày 18/01/2026</span>
+                                            </div>
+                                            <div style="margin-top: var(--space-sm);">
+                                                <span class="text-sm text-muted">Mã đặt chỗ:</span>
+                                                <span class="font-bold font-mono"
+                                                    style="font-size: 18px; margin-left: var(--space-sm);">VN8K2M</span>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; gap: var(--space-sm);">
+                                            <a href="payment.html" class="btn btn-primary btn-sm">Thanh toán ngay</a>
+                                            <button class="btn btn-ghost btn-sm" data-modal="cancel-modal">Hủy</button>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-md); background: var(--bg-light); border-radius: var(--radius-md);">
+                                        <div>
+                                            <div class="font-bold" style="font-size: 20px;">14:30</div>
+                                            <div class="text-sm">TP.HCM (SGN)</div>
+                                        </div>
+                                        <div style="flex: 1; text-align: center;">
+                                            <div class="text-xs text-muted">1h 25m • VN456</div>
+                                            <div
+                                                style="display: flex; align-items: center; gap: 4px; justify-content: center; margin: 4px 0;">
+                                                <div style="flex: 1; height: 1px; background: var(--border-color);">
+                                                </div>
+                                                <div>✈</div>
+                                                <div style="flex: 1; height: 1px; background: var(--border-color);">
+                                                </div>
+                                            </div>
+                                            <div class="text-sm font-medium">Thứ 6, 31/01/2026</div>
+                                        </div>
+                                        <div style="text-align: right;">
+                                            <div class="font-bold" style="font-size: 20px;">15:55</div>
+                                            <div class="text-sm">Đà Nẵng (DAD)</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="alert alert-warning"
+                                        style="margin-top: var(--space-md); margin-bottom: 0;">
+                                        <div class="alert-icon">⏰</div>
+                                        <div class="alert-content">
+                                            <div class="text-sm">Vui lòng thanh toán trước <strong>19/01/2026
+                                                    15:30</strong> để giữ chỗ</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Past Bookings -->
+                    <div class="tab-content" id="past">
+                        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                            <!-- Past booking items -->
+                            <div class="card" style="opacity: 0.8;">
+                                <div class="card-body">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-md);">
+                                        <div>
+                                            <span class="badge">Đã hoàn thành</span>
+                                            <span class="font-bold font-mono"
+                                                style="margin-left: var(--space-md);">VN5R3T</span>
+                                        </div>
+                                        <a href="booking-detail.html" class="btn btn-ghost btn-sm">Xem chi tiết</a>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: var(--space-lg);">
+                                        <div>
+                                            <div class="font-medium">HAN → SGN</div>
+                                            <div class="text-sm text-muted">10/01/2026 • VN789</div>
+                                        </div>
+                                        <div style="flex: 1;"></div>
+                                        <div class="text-right">
+                                            <div class="font-medium">1.450.000₫</div>
+                                            <div class="text-sm text-muted">1 hành khách</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card" style="opacity: 0.8;">
+                                <div class="card-body">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-md);">
+                                        <div>
+                                            <span class="badge">Đã hoàn thành</span>
+                                            <span class="font-bold font-mono"
+                                                style="margin-left: var(--space-md);">VN4P8Q</span>
+                                        </div>
+                                        <a href="booking-detail.html" class="btn btn-ghost btn-sm">Xem chi tiết</a>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: var(--space-lg);">
+                                        <div>
+                                            <div class="font-medium">SGN → DAD</div>
+                                            <div class="text-sm text-muted">25/12/2025 • VN321</div>
+                                        </div>
+                                        <div style="flex: 1;"></div>
+                                        <div class="text-right">
+                                            <div class="font-medium">2.100.000₫</div>
+                                            <div class="text-sm text-muted">2 hành khách</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card" style="opacity: 0.8;">
+                                <div class="card-body">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-md);">
+                                        <div>
+                                            <span class="badge">Đã hoàn thành</span>
+                                            <span class="font-bold font-mono"
+                                                style="margin-left: var(--space-md);">VN2L6N</span>
+                                        </div>
+                                        <a href="booking-detail.html" class="btn btn-ghost btn-sm">Xem chi tiết</a>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: var(--space-lg);">
+                                        <div>
+                                            <div class="font-medium">DAD → HAN</div>
+                                            <div class="text-sm text-muted">20/11/2025 • VN654</div>
+                                        </div>
+                                        <div style="flex: 1;"></div>
+                                        <div class="text-right">
+                                            <div class="font-medium">980.000₫</div>
+                                            <div class="text-sm text-muted">1 hành khách</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cancelled Bookings -->
+                    <div class="tab-content" id="cancelled">
+                        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                            <div class="card" style="opacity: 0.6;">
+                                <div class="card-body">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-md);">
+                                        <div>
+                                            <span class="badge badge-error">Đã hủy</span>
+                                            <span class="font-bold font-mono"
+                                                style="margin-left: var(--space-md);">VN9X1Y</span>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: var(--space-lg);">
+                                        <div>
+                                            <div class="font-medium" style="text-decoration: line-through;">HAN → PQC
+                                            </div>
+                                            <div class="text-sm text-muted">15/12/2025 • VN999</div>
+                                        </div>
+                                        <div style="flex: 1;"></div>
+                                        <div class="text-right">
+                                            <div class="text-sm text-muted">Đã hoàn tiền: 1.200.000₫</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cancel Modal -->
+    <div class="modal-overlay" id="cancel-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Xác nhận hủy đặt chỗ</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn hủy đặt chỗ <strong>VN8K2M</strong>?</p>
+                <div class="alert alert-warning" style="margin-bottom: 0;">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <div class="text-sm">Theo chính sách hủy vé, bạn sẽ được hoàn lại 80% giá trị vé.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Đóng</button>
+                <button class="btn btn-primary" style="background: #D32F2F; border-color: #D32F2F;">Xác nhận
+                    hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="color: white; margin-bottom: var(--space-md);">
+                        <span class="logo-icon">✈</span>
+                        SkyBooker
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Hỗ trợ</h4>
+                    <div class="footer-links">
+                        <a href="#">Hướng dẫn đặt vé</a>
+                        <a href="#">Câu hỏi thường gặp</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Liên hệ</h4>
+                    <div class="footer-links">
+                        <a href="#">📞 1900 xxxx</a>
+                        <a href="#">✉ support@skybooker.vn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 SkyBooker. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/wireframe.js"></script>
+</body>
+
+</html>

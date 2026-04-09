@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo - SkyBooker Admin</title>
+    <link rel="stylesheet" href="../css/wireframe.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-sidebar-logo">
+                    <span class="logo-icon" style="background: white; color: var(--accent);">✈</span>
+                    SkyBooker Admin
+                </a>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tổng quan</div>
+                    <a href="dashboard.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hạ tầng</div>
+                    <a href="airports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🏢</span>
+                        Sân bay
+                    </a>
+                    <a href="aircrafts.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">✈</span>
+                        Máy bay
+                    </a>
+                    <a href="seat-map.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💺</span>
+                        Sơ đồ ghế
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Vận hành</div>
+                    <a href="flights.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🛫</span>
+                        Chuyến bay
+                    </a>
+                    <a href="bookings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📋</span>
+                        Đặt chỗ
+                    </a>
+                    <a href="tickets.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🎫</span>
+                        Vé
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tài chính</div>
+                    <a href="payments.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💳</span>
+                        Thanh toán
+                    </a>
+                    <a href="reports.html" class="admin-nav-link active">
+                        <span class="admin-nav-icon">📈</span>
+                        Báo cáo
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hệ thống</div>
+                    <a href="users.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">👥</span>
+                        Người dùng
+                    </a>
+                    <a href="settings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">⚙</span>
+                        Cài đặt
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost admin-sidebar-toggle">☰</button>
+                    <h2 style="margin: 0; font-size: 18px;">Báo cáo & Thống kê</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost">🔔</button>
+                    <div class="dropdown">
+                        <button class="btn btn-ghost dropdown-trigger">👤 Admin ▼</button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">Thông tin tài khoản</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../login.html" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Page Header -->
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+                    <div>
+                        <h1 style="margin: 0 0 var(--space-xs);">Báo cáo kinh doanh</h1>
+                        <p class="text-muted" style="margin: 0;">Thống kê doanh thu và hiệu suất vận hành</p>
+                    </div>
+                    <div style="display: flex; gap: var(--space-md);">
+                        <select class="form-select" style="width: auto;">
+                            <option>Tháng 1/2026</option>
+                            <option>Tháng 12/2025</option>
+                            <option>Tháng 11/2025</option>
+                        </select>
+                        <button class="btn btn-outline">📥 Xuất PDF</button>
+                    </div>
+                </div>
+
+                <!-- Summary KPIs -->
+                <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Tổng doanh thu</div>
+                        <div class="kpi-value">2.85 tỷ</div>
+                        <div class="kpi-change positive">↑ 15.2% so với tháng trước</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Số chuyến bay</div>
+                        <div class="kpi-value">456</div>
+                        <div class="kpi-change">Hoàn thành 452 (99.1%)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Tổng hành khách</div>
+                        <div class="kpi-value">58,420</div>
+                        <div class="kpi-change positive">↑ 8.5% so với tháng trước</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Tỷ lệ lấp đầy TB</div>
+                        <div class="kpi-value">82.3%</div>
+                        <div class="kpi-change positive">↑ 3.2%</div>
+                    </div>
+                </div>
+
+                <div
+                    style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-lg);">
+                    <!-- Revenue Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <h3 style="margin: 0;">Doanh thu theo ngày</h3>
+                                <div class="tabs" style="margin-bottom: 0;">
+                                    <button class="tab active" style="padding: 6px 12px;">Doanh thu</button>
+                                    <button class="tab" style="padding: 6px 12px;">Số vé</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-placeholder" style="height: 280px;">
+                                <div
+                                    style="display: flex; align-items: flex-end; justify-content: space-between; height: 220px; padding: 0 10px;">
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 45%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">1</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 52%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">2</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 48%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">3</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 65%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">4</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 58%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">5</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 75%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">6</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 82%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">7</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 70%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">8</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 60%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">9</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 55%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">10</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 68%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">11</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 72%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">12</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 85%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">13</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 90%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">14</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 78%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">15</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 65%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">16</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 70%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">17</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 88%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">18</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: var(--accent); height: 95%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs">19</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                                        <div
+                                            style="width: 20px; background: #FFD54F; height: 80%; border-radius: 2px 2px 0 0;">
+                                        </div>
+                                        <span class="text-xs font-bold">20</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Revenue by Class -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 style="margin: 0;">Doanh thu theo hạng ghế</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                                <div style="text-align: center;">
+                                    <!-- Pie chart placeholder -->
+                                    <div
+                                        style="width: 150px; height: 150px; border-radius: 50%; margin: 0 auto; background: conic-gradient(var(--accent) 0deg 216deg, #FFD54F 216deg 288deg, var(--border-color) 288deg 360deg); position: relative;">
+                                        <div
+                                            style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; background: white; border-radius: 50%;">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: 8px;">
+                                            <div
+                                                style="width: 12px; height: 12px; background: var(--accent); border-radius: 2px;">
+                                            </div>
+                                            <span>Economy</span>
+                                        </div>
+                                        <span class="font-medium">1.71 tỷ (60%)</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: 8px;">
+                                            <div
+                                                style="width: 12px; height: 12px; background: #FFD54F; border-radius: 2px;">
+                                            </div>
+                                            <span>Business</span>
+                                        </div>
+                                        <span class="font-medium">570 tr (20%)</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: 8px;">
+                                            <div
+                                                style="width: 12px; height: 12px; background: var(--border-color); border-radius: 2px;">
+                                            </div>
+                                            <span>Dịch vụ</span>
+                                        </div>
+                                        <span class="font-medium">570 tr (20%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-lg);">
+                    <!-- Top Routes -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 style="margin: 0;">Top tuyến bay doanh thu cao</h3>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <div class="table-container" style="border: none; border-radius: 0;">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Tuyến</th>
+                                            <th>Chuyến</th>
+                                            <th>Hành khách</th>
+                                            <th>Doanh thu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td class="font-bold">HAN ↔ SGN</td>
+                                            <td>124</td>
+                                            <td>18,560</td>
+                                            <td class="font-medium">892 tr</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td class="font-bold">HAN ↔ DAD</td>
+                                            <td>86</td>
+                                            <td>11,240</td>
+                                            <td class="font-medium">568 tr</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td class="font-bold">SGN ↔ DAD</td>
+                                            <td>72</td>
+                                            <td>9,850</td>
+                                            <td class="font-medium">486 tr</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td class="font-bold">HAN ↔ PQC</td>
+                                            <td>48</td>
+                                            <td>6,120</td>
+                                            <td class="font-medium">312 tr</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td class="font-bold">SGN ↔ CXR</td>
+                                            <td>42</td>
+                                            <td>5,380</td>
+                                            <td class="font-medium">268 tr</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flight Performance -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 style="margin: 0;">Hiệu suất vận hành</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                        <span>On-time Performance (OTP)</span>
+                                        <span class="font-bold" style="color: #2E7D32;">92.5%</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 92.5%; height: 100%; background: #2E7D32;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                        <span>Tỷ lệ lấp đầy trung bình</span>
+                                        <span class="font-bold">82.3%</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 82.3%; height: 100%; background: var(--accent);"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                        <span>Tỷ lệ check-in online</span>
+                                        <span class="font-bold">68.7%</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 68.7%; height: 100%; background: #1976D2;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                        <span>Tỷ lệ hủy vé</span>
+                                        <span class="font-bold" style="color: #D32F2F;">3.2%</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 3.2%; height: 100%; background: #D32F2F;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                        <span>No-show rate</span>
+                                        <span class="font-bold" style="color: #FF9800;">1.8%</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 1.8%; height: 100%; background: #FF9800;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Report Downloads -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 style="margin: 0;">Tải báo cáo</h3>
+                    </div>
+                    <div class="card-body">
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--space-md);">
+                            <div
+                                style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div class="font-medium">Báo cáo doanh thu</div>
+                                    <div class="text-xs text-muted">Tháng 1/2026</div>
+                                </div>
+                                <button class="btn btn-sm btn-outline">📥 PDF</button>
+                            </div>
+                            <div
+                                style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div class="font-medium">Thống kê chuyến bay</div>
+                                    <div class="text-xs text-muted">Tháng 1/2026</div>
+                                </div>
+                                <button class="btn btn-sm btn-outline">📥 Excel</button>
+                            </div>
+                            <div
+                                style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div class="font-medium">Danh sách hành khách</div>
+                                    <div class="text-xs text-muted">Tháng 1/2026</div>
+                                </div>
+                                <button class="btn btn-sm btn-outline">📥 Excel</button>
+                            </div>
+                            <div
+                                style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div class="font-medium">Báo cáo hoàn hủy</div>
+                                    <div class="text-xs text-muted">Tháng 1/2026</div>
+                                </div>
+                                <button class="btn btn-sm btn-outline">📥 PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="admin-overlay"></div>
+    <script src="../js/wireframe.js"></script>
+</body>
+
+</html>

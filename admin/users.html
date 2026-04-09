@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý người dùng - SkyBooker Admin</title>
+    <link rel="stylesheet" href="../css/wireframe.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-sidebar-logo">
+                    <span class="logo-icon" style="background: white; color: var(--accent);">✈</span>
+                    SkyBooker Admin
+                </a>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tổng quan</div>
+                    <a href="dashboard.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hạ tầng</div>
+                    <a href="airports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🏢</span>
+                        Sân bay
+                    </a>
+                    <a href="aircrafts.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">✈</span>
+                        Máy bay
+                    </a>
+                    <a href="seat-map.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💺</span>
+                        Sơ đồ ghế
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Vận hành</div>
+                    <a href="flights.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🛫</span>
+                        Chuyến bay
+                    </a>
+                    <a href="bookings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📋</span>
+                        Đặt chỗ
+                    </a>
+                    <a href="tickets.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🎫</span>
+                        Vé
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tài chính</div>
+                    <a href="payments.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💳</span>
+                        Thanh toán
+                    </a>
+                    <a href="reports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📈</span>
+                        Báo cáo
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hệ thống</div>
+                    <a href="users.html" class="admin-nav-link active">
+                        <span class="admin-nav-icon">👥</span>
+                        Người dùng
+                    </a>
+                    <a href="settings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">⚙</span>
+                        Cài đặt
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost admin-sidebar-toggle">☰</button>
+                    <h2 style="margin: 0; font-size: 18px;">Quản lý người dùng</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost">🔔</button>
+                    <div class="dropdown">
+                        <button class="btn btn-ghost dropdown-trigger">👤 Admin ▼</button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">Thông tin tài khoản</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../login.html" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Page Header -->
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+                    <div>
+                        <h1 style="margin: 0 0 var(--space-xs);">Danh sách người dùng</h1>
+                        <p class="text-muted" style="margin: 0;">Quản lý tài khoản khách hàng và nhân viên</p>
+                    </div>
+                    <button class="btn btn-primary" data-modal="add-user-modal">
+                        + Thêm người dùng
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Tổng người dùng</div>
+                        <div class="kpi-value">12,456</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Khách hàng</div>
+                        <div class="kpi-value">12,438</div>
+                        <div class="kpi-change">99.9%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Nhân viên</div>
+                        <div class="kpi-value">15</div>
+                        <div class="kpi-change">Admin: 3</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Đăng ký mới (tháng)</div>
+                        <div class="kpi-value" style="color: #2E7D32;">+856</div>
+                        <div class="kpi-change positive">↑ 12%</div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs" style="margin-bottom: var(--space-lg);">
+                    <button class="tab active">Tất cả</button>
+                    <button class="tab">Khách hàng</button>
+                    <button class="tab">Nhân viên</button>
+                    <button class="tab">Admin</button>
+                    <button class="tab">Bị khóa</button>
+                </div>
+
+                <!-- Filters -->
+                <div class="card" style="margin-bottom: var(--space-lg);">
+                    <div class="card-body">
+                        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: flex-end;">
+                            <div class="form-group" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                                <label class="form-label">Tìm kiếm</label>
+                                <input type="text" class="form-input" placeholder="Tên, email, số điện thoại...">
+                            </div>
+                            <div class="form-group" style="width: 150px; margin-bottom: 0;">
+                                <label class="form-label">Vai trò</label>
+                                <select class="form-select">
+                                    <option selected>Tất cả</option>
+                                    <option>Customer</option>
+                                    <option>Staff</option>
+                                    <option>Admin</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="width: 150px; margin-bottom: 0;">
+                                <label class="form-label">Trạng thái</label>
+                                <select class="form-select">
+                                    <option selected>Tất cả</option>
+                                    <option>Hoạt động</option>
+                                    <option>Bị khóa</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-secondary">Lọc</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="text-sm">Kết quả: <strong>12,456 người dùng</strong></span>
+                            <button class="btn btn-sm btn-outline">📥 Xuất Excel</button>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-container" style="border: none; border-radius: 0;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Người dùng</th>
+                                        <th>Email</th>
+                                        <th>Điện thoại</th>
+                                        <th>Vai trò</th>
+                                        <th>Đặt chỗ</th>
+                                        <th>Ngày tạo</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div
+                                                    style="width: 36px; height: 36px; background: var(--bg-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">
+                                                    👤</div>
+                                                <div>
+                                                    <div class="font-medium">Nguyen Van A</div>
+                                                    <div class="text-xs text-muted">ID: 10001</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>nguyenvana@gmail.com</td>
+                                        <td>0912 345 678</td>
+                                        <td><span class="badge">Customer</span></td>
+                                        <td>12</td>
+                                        <td>01/06/2024</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost"
+                                                data-modal="user-detail-modal">👁</button>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🔒</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div
+                                                    style="width: 36px; height: 36px; background: var(--bg-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">
+                                                    👤</div>
+                                                <div>
+                                                    <div class="font-medium">Tran Thi B</div>
+                                                    <div class="text-xs text-muted">ID: 10002</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>tranthib@gmail.com</td>
+                                        <td>0923 456 789</td>
+                                        <td><span class="badge">Customer</span></td>
+                                        <td>5</td>
+                                        <td>15/08/2024</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🔒</button>
+                                        </td>
+                                    </tr>
+                                    <tr style="background: #E3F2FD;">
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div
+                                                    style="width: 36px; height: 36px; background: #1976D2; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white;">
+                                                    👤</div>
+                                                <div>
+                                                    <div class="font-medium">Le Van Admin</div>
+                                                    <div class="text-xs text-muted">ID: 1</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>admin@skybooker.vn</td>
+                                        <td>0900 000 001</td>
+                                        <td><span class="badge badge-info">Admin</span></td>
+                                        <td>-</td>
+                                        <td>01/01/2024</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                        </td>
+                                    </tr>
+                                    <tr style="background: #E8F5E9;">
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div
+                                                    style="width: 36px; height: 36px; background: #2E7D32; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white;">
+                                                    👤</div>
+                                                <div>
+                                                    <div class="font-medium">Pham Thi Staff</div>
+                                                    <div class="text-xs text-muted">ID: 5</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>staff01@skybooker.vn</td>
+                                        <td>0900 000 005</td>
+                                        <td><span class="badge badge-success">Staff</span></td>
+                                        <td>-</td>
+                                        <td>01/03/2024</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🔒</button>
+                                        </td>
+                                    </tr>
+                                    <tr style="opacity: 0.6;">
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div
+                                                    style="width: 36px; height: 36px; background: var(--bg-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">
+                                                    👤</div>
+                                                <div>
+                                                    <div class="font-medium">Hoang Van C</div>
+                                                    <div class="text-xs text-muted">ID: 10003</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>hoangvanc@gmail.com</td>
+                                        <td>0934 567 890</td>
+                                        <td><span class="badge">Customer</span></td>
+                                        <td>1</td>
+                                        <td>20/09/2024</td>
+                                        <td><span class="badge badge-error">Bị khóa</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #2E7D32;">🔓</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <div
+                                                    style="width: 36px; height: 36px; background: var(--bg-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">
+                                                    👤</div>
+                                                <div>
+                                                    <div class="font-medium">Dao Thi D</div>
+                                                    <div class="text-xs text-muted">ID: 10004</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>daothid@hotmail.com</td>
+                                        <td>0945 678 901</td>
+                                        <td><span class="badge">Customer</span></td>
+                                        <td>8</td>
+                                        <td>05/10/2024</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🔒</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer"
+                        style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="text-sm text-muted">Hiển thị 6 / 12,456 người dùng</span>
+                        <div class="pagination">
+                            <button class="pagination-btn" disabled>←</button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">3</button>
+                            <button class="pagination-btn">...</button>
+                            <button class="pagination-btn">1246</button>
+                            <button class="pagination-btn">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal-overlay" id="add-user-modal">
+        <div class="modal" style="max-width: 550px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Thêm người dùng mới</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Họ <span style="color: #D32F2F;">*</span></label>
+                            <input type="text" class="form-input" placeholder="Nguyễn">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tên <span style="color: #D32F2F;">*</span></label>
+                            <input type="text" class="form-input" placeholder="Văn A">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email <span style="color: #D32F2F;">*</span></label>
+                        <input type="email" class="form-input" placeholder="email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Số điện thoại</label>
+                        <input type="tel" class="form-input" placeholder="0912 345 678">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Vai trò <span style="color: #D32F2F;">*</span></label>
+                        <select class="form-select">
+                            <option>Customer</option>
+                            <option>Staff</option>
+                            <option>Admin</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Mật khẩu tạm <span style="color: #D32F2F;">*</span></label>
+                        <input type="password" class="form-input" placeholder="Mật khẩu tạm thời">
+                        <div class="form-hint">Người dùng sẽ được yêu cầu đổi mật khẩu khi đăng nhập lần đầu</div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Hủy</button>
+                <button class="btn btn-primary">Tạo người dùng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div class="modal-overlay" id="user-detail-modal">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Thông tin người dùng</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: flex; gap: var(--space-lg); margin-bottom: var(--space-lg);">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--bg-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px;">
+                        👤</div>
+                    <div style="flex: 1;">
+                        <h2 style="margin: 0 0 var(--space-xs);">Nguyen Van A</h2>
+                        <p class="text-muted" style="margin: 0;">Khách hàng thường xuyên</p>
+                        <div style="margin-top: var(--space-sm);">
+                            <span class="badge badge-success">Hoạt động</span>
+                            <span class="badge">Customer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-lg);">
+                    <div>
+                        <div class="text-xs text-muted">Email</div>
+                        <div>nguyenvana@gmail.com</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-muted">Điện thoại</div>
+                        <div>0912 345 678</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-muted">Ngày đăng ký</div>
+                        <div>01/06/2024</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-muted">Đăng nhập cuối</div>
+                        <div>19/01/2026 15:30</div>
+                    </div>
+                </div>
+
+                <h4 style="margin-bottom: var(--space-md);">Thống kê đặt chỗ</h4>
+                <div
+                    style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); padding: var(--space-md); background: var(--bg-light); border-radius: var(--radius-md);">
+                    <div style="text-align: center;">
+                        <div class="font-bold" style="font-size: 20px;">12</div>
+                        <div class="text-xs text-muted">Tổng đặt chỗ</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="font-bold" style="font-size: 20px; color: #2E7D32;">10</div>
+                        <div class="text-xs text-muted">Hoàn thành</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="font-bold" style="font-size: 20px; color: #1976D2;">1</div>
+                        <div class="text-xs text-muted">Sắp tới</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="font-bold" style="font-size: 20px; color: #D32F2F;">1</div>
+                        <div class="text-xs text-muted">Đã hủy</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Đóng</button>
+                <a href="bookings.html?user=10001" class="btn btn-outline">Xem đặt chỗ</a>
+                <button class="btn btn-primary">Chỉnh sửa</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-overlay"></div>
+    <script src="../js/wireframe.js"></script>
+</body>
+
+</html>

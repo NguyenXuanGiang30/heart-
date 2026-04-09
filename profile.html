@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin cá nhân - SkyBooker</title>
+    <link rel="stylesheet" href="css/wireframe.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✈</span>
+                SkyBooker
+            </a>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Trang chủ</a>
+                <a href="search-results.html" class="nav-link">Tìm chuyến bay</a>
+                <a href="my-bookings.html" class="nav-link">Quản lý đặt chỗ</a>
+                <a href="check-in.html" class="nav-link">Check-in Online</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="dropdown">
+                    <button class="btn btn-ghost dropdown-trigger">👤 Nguyễn Văn A ▼</button>
+                    <div class="dropdown-menu">
+                        <a href="profile.html" class="dropdown-item">👤 Thông tin cá nhân</a>
+                        <a href="my-bookings.html" class="dropdown-item">📋 Đặt chỗ của tôi</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-item">🚪 Đăng xuất</a>
+                    </div>
+                </div>
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">Thông tin cá nhân</h1>
+                <p class="page-subtitle">Quản lý thông tin tài khoản của bạn</p>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div style="display: flex; gap: var(--space-xl); flex-wrap: wrap;">
+                    <!-- Sidebar Navigation -->
+                    <aside style="width: 250px; flex-shrink: 0;">
+                        <div class="card">
+                            <div class="card-body" style="padding: 0;">
+                                <div
+                                    style="padding: var(--space-lg); text-align: center; border-bottom: 1px solid var(--border-color);">
+                                    <div
+                                        style="width: 80px; height: 80px; background: var(--bg-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto var(--space-md);">
+                                        👤</div>
+                                    <h4 style="margin-bottom: var(--space-xs);">Nguyễn Văn Anh</h4>
+                                    <p class="text-sm text-muted">nguyenvana@gmail.com</p>
+                                </div>
+                                <nav style="padding: var(--space-sm) 0;">
+                                    <a href="#" class="admin-nav-link active"
+                                        style="color: var(--text-primary); background: var(--bg-light);">
+                                        <span class="admin-nav-icon">👤</span>
+                                        Thông tin cá nhân
+                                    </a>
+                                    <a href="#" class="admin-nav-link" style="color: var(--text-primary);">
+                                        <span class="admin-nav-icon">🔒</span>
+                                        Đổi mật khẩu
+                                    </a>
+                                    <a href="#" class="admin-nav-link" style="color: var(--text-primary);">
+                                        <span class="admin-nav-icon">👥</span>
+                                        Hành khách thường xuyên
+                                    </a>
+                                    <a href="#" class="admin-nav-link" style="color: var(--text-primary);">
+                                        <span class="admin-nav-icon">🔔</span>
+                                        Thông báo
+                                    </a>
+                                    <a href="login.html" class="admin-nav-link" style="color: #D32F2F;">
+                                        <span class="admin-nav-icon">🚪</span>
+                                        Đăng xuất
+                                    </a>
+                                </nav>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Main Content Area -->
+                    <div style="flex: 1; min-width: 300px;">
+                        <!-- Personal Info -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-header">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <h3 style="margin: 0;">Thông tin cơ bản</h3>
+                                    <button class="btn btn-sm btn-outline" id="edit-basic-btn">✏ Chỉnh sửa</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Họ</label>
+                                            <input type="text" class="form-input" value="Nguyễn" disabled>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Tên</label>
+                                            <input type="text" class="form-input" value="Văn Anh" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Giới tính</label>
+                                            <select class="form-select" disabled>
+                                                <option selected>Nam</option>
+                                                <option>Nữ</option>
+                                                <option>Khác</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Ngày sinh</label>
+                                            <input type="date" class="form-input" value="1990-05-15" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Quốc tịch</label>
+                                        <select class="form-select" disabled>
+                                            <option selected>Việt Nam</option>
+                                        </select>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-header">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <h3 style="margin: 0;">Thông tin liên hệ</h3>
+                                    <button class="btn btn-sm btn-outline">✏ Chỉnh sửa</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <div style="display: flex; gap: var(--space-sm); align-items: center;">
+                                            <input type="email" class="form-input" value="nguyenvana@gmail.com" disabled
+                                                style="flex: 1;">
+                                            <span class="badge badge-success">Đã xác minh</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Số điện thoại</label>
+                                        <div style="display: flex; gap: var(--space-sm); align-items: center;">
+                                            <input type="tel" class="form-input" value="0912 345 678" disabled
+                                                style="flex: 1;">
+                                            <span class="badge badge-success">Đã xác minh</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label">Địa chỉ</label>
+                                    <input type="text" class="form-input" value="123 Đường Láng, Đống Đa, Hà Nội"
+                                        disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Travel Documents -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-header">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <h3 style="margin: 0;">Giấy tờ tùy thân</h3>
+                                    <button class="btn btn-sm btn-outline">+ Thêm</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div
+                                    style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: var(--space-md);">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                        <div>
+                                            <div class="font-medium">CCCD/CMND</div>
+                                            <div class="text-sm text-muted">001090123456</div>
+                                            <div class="text-xs text-muted">Cập nhật: 01/01/2024</div>
+                                        </div>
+                                        <div style="display: flex; gap: var(--space-xs);">
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                        <div>
+                                            <div class="font-medium">Hộ chiếu</div>
+                                            <div class="text-sm text-muted">C1234567</div>
+                                            <div class="text-xs text-muted">Hạn: 01/01/2030</div>
+                                        </div>
+                                        <div style="display: flex; gap: var(--space-xs);">
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Frequent Passengers -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <h3 style="margin: 0;">Hành khách thường xuyên</h3>
+                                    <button class="btn btn-sm btn-outline" data-modal="add-passenger-modal">+
+                                        Thêm</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-sm text-muted" style="margin-bottom: var(--space-md);">Lưu thông tin hành
+                                    khách để đặt vé nhanh hơn</p>
+
+                                <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                                    <div
+                                        style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                            <div style="display: flex; gap: var(--space-md);">
+                                                <div
+                                                    style="width: 40px; height: 40px; background: var(--bg-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                    👤</div>
+                                                <div>
+                                                    <div class="font-medium">Bà NGUYEN THI B</div>
+                                                    <div class="text-sm text-muted">Người lớn • CCCD: 001089876543</div>
+                                                </div>
+                                            </div>
+                                            <div style="display: flex; gap: var(--space-xs);">
+                                                <button class="btn btn-sm btn-ghost">✏</button>
+                                                <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                            <div style="display: flex; gap: var(--space-md);">
+                                                <div
+                                                    style="width: 40px; height: 40px; background: var(--bg-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                    👶</div>
+                                                <div>
+                                                    <div class="font-medium">NGUYEN VAN C</div>
+                                                    <div class="text-sm text-muted">Trẻ em (8 tuổi) • CCCD: 001019123456
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div style="display: flex; gap: var(--space-xs);">
+                                                <button class="btn btn-sm btn-ghost">✏</button>
+                                                <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Passenger Modal -->
+    <div class="modal-overlay" id="add-passenger-modal">
+        <div class="modal" style="max-width: 550px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Thêm hành khách thường xuyên</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Danh xưng</label>
+                            <select class="form-select">
+                                <option>Ông</option>
+                                <option>Bà</option>
+                                <option>Cô</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Loại hành khách</label>
+                            <select class="form-select">
+                                <option>Người lớn</option>
+                                <option>Trẻ em</option>
+                                <option>Em bé</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Họ</label>
+                            <input type="text" class="form-input" placeholder="NGUYEN">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tên đệm và tên</label>
+                            <input type="text" class="form-input" placeholder="VAN D">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Ngày sinh</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quốc tịch</label>
+                            <select class="form-select">
+                                <option>Việt Nam</option>
+                                <option>Khác</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Loại giấy tờ</label>
+                            <select class="form-select">
+                                <option>CCCD/CMND</option>
+                                <option>Hộ chiếu</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Số giấy tờ</label>
+                            <input type="text" class="form-input" placeholder="001234567890">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Hủy</button>
+                <button class="btn btn-primary">Lưu hành khách</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                © 2026 SkyBooker. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/wireframe.js"></script>
+</body>
+
+</html>

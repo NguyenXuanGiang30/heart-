@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ Trái Tim Triệu Chấm Đỏ ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        canvas {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .love-text {
+            position: fixed;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            color: #ff4d6d;
+            font-family: 'Georgia', serif;
+            font-size: 28px;
+            font-style: italic;
+            text-shadow: 0 0 20px rgba(255, 0, 60, 0.6), 0 0 40px rgba(255, 0, 60, 0.3);
+            letter-spacing: 6px;
+            animation: textPulse 2s ease-in-out infinite;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        @keyframes textPulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .dot-counter {
+            position: fixed;
+            top: 15px;
+            right: 20px;
+            color: rgba(255, 77, 109, 0.5);
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            z-index: 10;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="heartCanvas"></canvas>
+    <div class="love-text">♥ I Love You ♥</div>
+    <div class="dot-counter" id="dotCounter"></div>
+
+    <script>
+        (function () {
+            const canvas = document.getElementById('heartCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, scale, centerX, centerY;
+            const DOT_COUNT = 250000;
+            const EDGE_DOTS = 6000;
+            const dots = [];
+            let time = 0;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                scale = Math.min(width, height) / 36;
+                centerX = width / 2;
+                centerY = height / 2 - 20;
+            }
+
+            function isInsideHeart(px, py) {
+                const x = (px - centerX) / scale;
+                const y = -(py - centerY) / scale;
+                const x2 = x * x, y2 = y * y;
+                return Math.pow(x2 + y2 - 1, 3) - x2 * y2 * y <= 0;
+            }
+
+            function heartBoundaryDist(px, py) {
+                const x = (px - centerX) / scale;
+                const y = -(py - centerY) / scale;
+                const x2 = x * x, y2 = y * y;
+                return Math.pow(x2 + y2 - 1, 3) - x2 * y2 * y;
+            }
+
+            function generateDots() {
+                dots.length = 0;
+                const minX = centerX - 17 * scale;
+                const maxX = centerX + 17 * scale;
+                const minY = centerY - 17 * scale;
+                const maxY = centerY + 15 * scale;
+                let count = 0;
+
+                // Interior dots
+                while (count < DOT_COUNT) {
+                    const x = minX + Math.random() * (maxX - minX);
+                    const y = minY + Math.random() * (maxY - minY);
+                    if (isInsideHeart(x, y)) {
+                        const dist = Math.abs(heartBoundaryDist(x, y));
+                        const edgeFactor = Math.min(1, dist * 2.5);
+                        const r = 180 + Math.floor(Math.random() * 75);
+                        const g = Math.floor(Math.random() * 25);
+                        const b = Math.floor(Math.random() * 35 + 10);
+                        const a = 0.2 + Math.random() * 0.65 * edgeFactor;
+                        const size = 0.4 + Math.random() * 1.5;
+
+                        dots.push({
+                            // Store offset from center for heartbeat scaling
+                            ox: x - centerX,
+                            oy: y - centerY,
+                            size,
+                            r, g, b, a,
+                            phase: Math.random() * Math.PI * 2,
+                            speed: 0.8 + Math.random() * 2.5,
+                            isGlow: false
+                        });
+                        count++;
+                    }
+                }
+
+                // Edge glow dots
+                for (let i = 0; i < EDGE_DOTS; i++) {
+                    const t = (i / EDGE_DOTS) * Math.PI * 2;
+                    const heartX = 16 * Math.pow(Math.sin(t), 3);
+                    const heartY = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                    const px = heartX * scale + (Math.random() - 0.5) * scale * 0.5;
+                    const py = -heartY * scale + (Math.random() - 0.5) * scale * 0.5;
+
+                    dots.push({
+                        ox: px,
+                        oy: py,
+                        size: 1.2 + Math.random() * 2,
+                        r: 255, g: 50 + Math.floor(Math.random() * 30), b: 60 + Math.floor(Math.random() * 30),
+                        a: 0.4 + Math.random() * 0.5,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: 1 + Math.random() * 3,
+                        isGlow: true
+                    });
+                }
+
+                document.getElementById('dotCounter').textContent = dots.length.toLocaleString() + ' chấm đỏ';
+            }
+
+            function draw() {
+                time += 0.016;
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, width, height);
+
+                // Heartbeat effect - nhịp đập
+                const beat = 1 + 0.03 * Math.pow(Math.max(0, Math.sin(time * 3.5)), 4);
+
+                for (let i = 0; i < dots.length; i++) {
+                    const d = dots[i];
+
+                    // Twinkle
+                    const twinkle = 0.65 + 0.35 * Math.sin(time * d.speed + d.phase);
+                    const alpha = d.a * twinkle;
+
+                    // Apply heartbeat
+                    const drawX = centerX + d.ox * beat;
+                    const drawY = centerY + d.oy * beat;
+
+                    if (d.isGlow) {
+                        const grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, d.size * 2.5);
+                        grad.addColorStop(0, `rgba(${d.r},${d.g},${d.b},${alpha})`);
+                        grad.addColorStop(1, `rgba(${d.r},${d.g},${d.b},0)`);
+                        ctx.fillStyle = grad;
+                        ctx.fillRect(drawX - d.size * 2.5, drawY - d.size * 2.5, d.size * 5, d.size * 5);
+                    } else {
+                        ctx.fillStyle = `rgba(${d.r},${d.g},${d.b},${alpha})`;
+                        ctx.fillRect(drawX, drawY, d.size, d.size);
+                    }
+                }
+
+                // Center glow
+                const glowSize = scale * 6;
+                const ga = 0.04 + 0.03 * Math.sin(time * 3.5);
+                const glow = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, glowSize);
+                glow.addColorStop(0, `rgba(255, 20, 40, ${ga})`);
+                glow.addColorStop(0.5, `rgba(255, 0, 30, ${ga * 0.3})`);
+                glow.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(centerX - glowSize, centerY - glowSize, glowSize * 2, glowSize * 2);
+
+                requestAnimationFrame(draw);
+            }
+
+            function init() {
+                resize();
+                generateDots();
+                draw();
+            }
+
+            window.addEventListener('resize', () => {
+                resize();
+                generateDots();
+            });
+
+            init();
+        })();
+
+        // Cursor hearts
+        (function () {
+            var colours = ['#ff1744', '#ff4569', '#ff6b8a', '#e91e63', '#f50057', '#ff80ab'];
+            var minisize = 10, maxisize = 22, heartCount = 60;
+            var mx = 400, my = 300, omx = 400, omy = 300;
+            var herz = [], herzx = [], herzy = [], herzs = [];
+
+            function init() {
+                for (var i = 0; i < heartCount; i++) {
+                    var el = document.createElement('div');
+                    el.style.cssText = 'position:fixed;visibility:hidden;z-index:1001;pointer-events:none;opacity:0.55;color:' + colours[i % colours.length] + ';';
+                    el.appendChild(document.createTextNode('\u2665'));
+                    document.body.appendChild(el);
+                    herz[i] = el;
+                    herzy[i] = false;
+                }
+                animate();
+            }
+            function animate() {
+                if (Math.abs(mx - omx) > 1 || Math.abs(my - omy) > 1) {
+                    omx = mx; omy = my;
+                    for (var c = 0; c < heartCount; c++) if (herzy[c] === false) {
+                        herz[c].firstChild.nodeValue = '\u2665';
+                        herz[c].style.left = (herzx[c] = mx - minisize / 2) + 'px';
+                        herz[c].style.top = (herzy[c] = my - minisize) + 'px';
+                        herz[c].style.fontSize = minisize + 'px';
+                        herz[c].style.visibility = 'visible';
+                        herzs[c] = minisize;
+                        break;
+                    }
+                }
+                for (var c = 0; c < heartCount; c++) if (herzy[c] !== false) {
+                    herzy[c] -= herzs[c] / minisize + c % 2;
+                    herzx[c] += (c % 5 - 2) / 5;
+                    if (herzy[c] < -herzs[c]) { herz[c].style.visibility = 'hidden'; herzy[c] = false; }
+                    else {
+                        if (Math.random() < maxisize / Math.max(herzy[c], 1) && herzs[c] < maxisize) herz[c].style.fontSize = (++herzs[c]) + 'px';
+                        herz[c].style.top = herzy[c] + 'px';
+                        herz[c].style.left = herzx[c] + 'px';
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
+            init();
+        })();
+    </script>
+</body>
+
+</html>

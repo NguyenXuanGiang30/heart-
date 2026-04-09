@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sân bay - SkyBooker Admin</title>
+    <link rel="stylesheet" href="../css/wireframe.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-sidebar-logo">
+                    <span class="logo-icon" style="background: white; color: var(--accent);">✈</span>
+                    SkyBooker Admin
+                </a>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tổng quan</div>
+                    <a href="dashboard.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hạ tầng</div>
+                    <a href="airports.html" class="admin-nav-link active">
+                        <span class="admin-nav-icon">🏢</span>
+                        Sân bay
+                    </a>
+                    <a href="aircrafts.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">✈</span>
+                        Máy bay
+                    </a>
+                    <a href="seat-map.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💺</span>
+                        Sơ đồ ghế
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Vận hành</div>
+                    <a href="flights.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🛫</span>
+                        Chuyến bay
+                    </a>
+                    <a href="bookings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📋</span>
+                        Đặt chỗ
+                    </a>
+                    <a href="tickets.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🎫</span>
+                        Vé
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tài chính</div>
+                    <a href="payments.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💳</span>
+                        Thanh toán
+                    </a>
+                    <a href="reports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📈</span>
+                        Báo cáo
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hệ thống</div>
+                    <a href="users.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">👥</span>
+                        Người dùng
+                    </a>
+                    <a href="settings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">⚙</span>
+                        Cài đặt
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost admin-sidebar-toggle">☰</button>
+                    <h2 style="margin: 0; font-size: 18px;">Quản lý sân bay</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost">🔔</button>
+                    <div class="dropdown">
+                        <button class="btn btn-ghost dropdown-trigger">👤 Admin ▼</button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">Thông tin tài khoản</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../login.html" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Page Header -->
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+                    <div>
+                        <h1 style="margin: 0 0 var(--space-xs);">Danh sách sân bay</h1>
+                        <p class="text-muted" style="margin: 0;">Quản lý thông tin các sân bay trong hệ thống</p>
+                    </div>
+                    <button class="btn btn-primary" data-modal="add-airport-modal">
+                        + Thêm sân bay
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="card" style="margin-bottom: var(--space-lg);">
+                    <div class="card-body">
+                        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: flex-end;">
+                            <div class="form-group" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                                <label class="form-label">Tìm kiếm</label>
+                                <input type="text" class="form-input" placeholder="Mã IATA, tên sân bay, thành phố...">
+                            </div>
+                            <div class="form-group" style="width: 150px; margin-bottom: 0;">
+                                <label class="form-label">Quốc gia</label>
+                                <select class="form-select">
+                                    <option>Tất cả</option>
+                                    <option selected>Việt Nam</option>
+                                    <option>Singapore</option>
+                                    <option>Thailand</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="width: 150px; margin-bottom: 0;">
+                                <label class="form-label">Trạng thái</label>
+                                <select class="form-select">
+                                    <option selected>Tất cả</option>
+                                    <option>Hoạt động</option>
+                                    <option>Tạm dừng</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-secondary">Lọc</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="card">
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-container" style="border: none; border-radius: 0;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Mã IATA</th>
+                                        <th>Tên sân bay</th>
+                                        <th>Thành phố</th>
+                                        <th>Quốc gia</th>
+                                        <th>Múi giờ</th>
+                                        <th>Trạng thái</th>
+                                        <th style="width: 120px;">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="font-mono font-bold">HAN</span></td>
+                                        <td>Sân bay Quốc tế Nội Bài</td>
+                                        <td>Hà Nội</td>
+                                        <td>Việt Nam</td>
+                                        <td>UTC+7</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost"
+                                                data-modal="edit-airport-modal">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-mono font-bold">SGN</span></td>
+                                        <td>Sân bay Quốc tế Tân Sơn Nhất</td>
+                                        <td>TP. Hồ Chí Minh</td>
+                                        <td>Việt Nam</td>
+                                        <td>UTC+7</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-mono font-bold">DAD</span></td>
+                                        <td>Sân bay Quốc tế Đà Nẵng</td>
+                                        <td>Đà Nẵng</td>
+                                        <td>Việt Nam</td>
+                                        <td>UTC+7</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-mono font-bold">CXR</span></td>
+                                        <td>Sân bay Quốc tế Cam Ranh</td>
+                                        <td>Nha Trang</td>
+                                        <td>Việt Nam</td>
+                                        <td>UTC+7</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-mono font-bold">PQC</span></td>
+                                        <td>Sân bay Quốc tế Phú Quốc</td>
+                                        <td>Phú Quốc</td>
+                                        <td>Việt Nam</td>
+                                        <td>UTC+7</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-mono font-bold">HUI</span></td>
+                                        <td>Sân bay Quốc tế Phú Bài</td>
+                                        <td>Huế</td>
+                                        <td>Việt Nam</td>
+                                        <td>UTC+7</td>
+                                        <td><span class="badge badge-warning">Tạm dừng</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-mono font-bold">VCA</span></td>
+                                        <td>Sân bay Quốc tế Cần Thơ</td>
+                                        <td>Cần Thơ</td>
+                                        <td>Việt Nam</td>
+                                        <td>UTC+7</td>
+                                        <td><span class="badge badge-success">Hoạt động</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                            <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer"
+                        style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="text-sm text-muted">Hiển thị 7 / 15 sân bay</span>
+                        <div class="pagination">
+                            <button class="pagination-btn" disabled>←</button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">3</button>
+                            <button class="pagination-btn">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Airport Modal -->
+    <div class="modal-overlay" id="add-airport-modal">
+        <div class="modal" style="max-width: 550px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Thêm sân bay mới</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Mã IATA <span style="color: #D32F2F;">*</span></label>
+                            <input type="text" class="form-input" placeholder="VD: HAN" maxlength="3"
+                                style="text-transform: uppercase;">
+                            <div class="form-hint">Mã 3 ký tự theo chuẩn IATA</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mã ICAO</label>
+                            <input type="text" class="form-input" placeholder="VD: VVNB" maxlength="4"
+                                style="text-transform: uppercase;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Tên sân bay <span style="color: #D32F2F;">*</span></label>
+                        <input type="text" class="form-input" placeholder="Sân bay Quốc tế Nội Bài">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Thành phố <span style="color: #D32F2F;">*</span></label>
+                            <input type="text" class="form-input" placeholder="Hà Nội">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quốc gia <span style="color: #D32F2F;">*</span></label>
+                            <select class="form-select">
+                                <option>Việt Nam</option>
+                                <option>Singapore</option>
+                                <option>Thailand</option>
+                                <option>Malaysia</option>
+                                <option>Japan</option>
+                                <option>Korea</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Múi giờ</label>
+                            <select class="form-select">
+                                <option>UTC+7</option>
+                                <option>UTC+8</option>
+                                <option>UTC+9</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Trạng thái</label>
+                            <select class="form-select">
+                                <option>Hoạt động</option>
+                                <option>Tạm dừng</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Hủy</button>
+                <button class="btn btn-primary">Thêm sân bay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Airport Modal -->
+    <div class="modal-overlay" id="edit-airport-modal">
+        <div class="modal" style="max-width: 550px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Chỉnh sửa sân bay</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Mã IATA</label>
+                            <input type="text" class="form-input" value="HAN" disabled
+                                style="background: var(--bg-gray);">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mã ICAO</label>
+                            <input type="text" class="form-input" value="VVNB">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Tên sân bay</label>
+                        <input type="text" class="form-input" value="Sân bay Quốc tế Nội Bài">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Thành phố</label>
+                            <input type="text" class="form-input" value="Hà Nội">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quốc gia</label>
+                            <select class="form-select">
+                                <option selected>Việt Nam</option>
+                                <option>Singapore</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Múi giờ</label>
+                            <select class="form-select">
+                                <option selected>UTC+7</option>
+                                <option>UTC+8</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Trạng thái</label>
+                            <select class="form-select">
+                                <option selected>Hoạt động</option>
+                                <option>Tạm dừng</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Hủy</button>
+                <button class="btn btn-primary">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-overlay"></div>
+    <script src="../js/wireframe.js"></script>
+</body>
+
+</html>

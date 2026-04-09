@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cài đặt hệ thống - SkyBooker Admin</title>
+    <link rel="stylesheet" href="../css/wireframe.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-sidebar-logo">
+                    <span class="logo-icon" style="background: white; color: var(--accent);">✈</span>
+                    SkyBooker Admin
+                </a>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tổng quan</div>
+                    <a href="dashboard.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hạ tầng</div>
+                    <a href="airports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🏢</span>
+                        Sân bay
+                    </a>
+                    <a href="aircrafts.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">✈</span>
+                        Máy bay
+                    </a>
+                    <a href="seat-map.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💺</span>
+                        Sơ đồ ghế
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Vận hành</div>
+                    <a href="flights.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🛫</span>
+                        Chuyến bay
+                    </a>
+                    <a href="bookings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📋</span>
+                        Đặt chỗ
+                    </a>
+                    <a href="tickets.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🎫</span>
+                        Vé
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tài chính</div>
+                    <a href="payments.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💳</span>
+                        Thanh toán
+                    </a>
+                    <a href="reports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📈</span>
+                        Báo cáo
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hệ thống</div>
+                    <a href="users.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">👥</span>
+                        Người dùng
+                    </a>
+                    <a href="settings.html" class="admin-nav-link active">
+                        <span class="admin-nav-icon">⚙</span>
+                        Cài đặt
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost admin-sidebar-toggle">☰</button>
+                    <h2 style="margin: 0; font-size: 18px;">Cài đặt hệ thống</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost">🔔</button>
+                    <div class="dropdown">
+                        <button class="btn btn-ghost dropdown-trigger">👤 Admin ▼</button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">Thông tin tài khoản</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../login.html" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <div style="display: flex; gap: var(--space-xl);">
+                    <!-- Settings Navigation -->
+                    <aside style="width: 220px; flex-shrink: 0;">
+                        <nav style="position: sticky; top: var(--space-lg);">
+                            <a href="#general" class="admin-nav-link active" style="background: var(--bg-light);">
+                                <span class="admin-nav-icon">⚙</span>
+                                Cài đặt chung
+                            </a>
+                            <a href="#booking" class="admin-nav-link">
+                                <span class="admin-nav-icon">📋</span>
+                                Đặt chỗ
+                            </a>
+                            <a href="#payment" class="admin-nav-link">
+                                <span class="admin-nav-icon">💳</span>
+                                Thanh toán
+                            </a>
+                            <a href="#email" class="admin-nav-link">
+                                <span class="admin-nav-icon">📧</span>
+                                Email & Thông báo
+                            </a>
+                            <a href="#pricing" class="admin-nav-link">
+                                <span class="admin-nav-icon">💰</span>
+                                Giá & Phụ phí
+                            </a>
+                            <a href="#security" class="admin-nav-link">
+                                <span class="admin-nav-icon">🔒</span>
+                                Bảo mật
+                            </a>
+                        </nav>
+                    </aside>
+
+                    <!-- Settings Content -->
+                    <div style="flex: 1;">
+                        <!-- General Settings -->
+                        <div class="card" style="margin-bottom: var(--space-lg);" id="general">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">⚙ Cài đặt chung</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label class="form-label">Tên hệ thống</label>
+                                    <input type="text" class="form-input" value="SkyBooker">
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Múi giờ mặc định</label>
+                                        <select class="form-select">
+                                            <option selected>UTC+7 (Việt Nam)</option>
+                                            <option>UTC+8 (Singapore)</option>
+                                            <option>UTC+9 (Japan)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Tiền tệ mặc định</label>
+                                        <select class="form-select">
+                                            <option selected>VNĐ (Việt Nam Đồng)</option>
+                                            <option>USD (US Dollar)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Ngôn ngữ mặc định</label>
+                                    <select class="form-select" style="max-width: 300px;">
+                                        <option selected>Tiếng Việt</option>
+                                        <option>English</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-check">
+                                        <input type="checkbox" checked>
+                                        <span>Bật chế độ bảo trì</span>
+                                    </label>
+                                    <div class="form-hint">Khi bật, khách hàng sẽ thấy trang thông báo bảo trì</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Booking Settings -->
+                        <div class="card" style="margin-bottom: var(--space-lg);" id="booking">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">📋 Cài đặt đặt chỗ</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Thời gian giữ chỗ (phút)</label>
+                                        <input type="number" class="form-input" value="15" min="5" max="60">
+                                        <div class="form-hint">Thời gian để khách hoàn tất thanh toán</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Số hành khách tối đa / đặt chỗ</label>
+                                        <input type="number" class="form-input" value="9" min="1" max="20">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Thời gian mở check-in online (giờ trước khởi hành)</label>
+                                    <input type="number" class="form-input" value="24" style="max-width: 150px;">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Thời gian đóng check-in online (giờ trước khởi
+                                        hành)</label>
+                                    <input type="number" class="form-input" value="2" style="max-width: 150px;">
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-check">
+                                        <input type="checkbox" checked>
+                                        <span>Cho phép chọn ghế khi đặt vé</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Settings -->
+                        <div class="card" style="margin-bottom: var(--space-lg);" id="payment">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">💳 Cài đặt thanh toán</h3>
+                            </div>
+                            <div class="card-body">
+                                <h4 style="margin-bottom: var(--space-md);">Cổng thanh toán</h4>
+
+                                <div
+                                    style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: var(--space-md);">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                            <div
+                                                style="width: 60px; height: 40px; background: var(--bg-gray); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                                                VNPay</div>
+                                            <div>
+                                                <div class="font-medium">VNPay</div>
+                                                <div class="text-xs text-muted">ATM nội địa, QR Code</div>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                            <span class="badge badge-success">Đang hoạt động</span>
+                                            <button class="btn btn-sm btn-outline">Cấu hình</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: var(--space-md);">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                            <div
+                                                style="width: 60px; height: 40px; background: var(--bg-gray); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;">
+                                                Stripe</div>
+                                            <div>
+                                                <div class="font-medium">Stripe</div>
+                                                <div class="text-xs text-muted">Visa, Mastercard, Amex</div>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                            <span class="badge badge-success">Đang hoạt động</span>
+                                            <button class="btn btn-sm btn-outline">Cấu hình</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    style="padding: var(--space-md); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                            <div
+                                                style="width: 60px; height: 40px; background: var(--bg-gray); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 10px;">
+                                                Transfer</div>
+                                            <div>
+                                                <div class="font-medium">Chuyển khoản ngân hàng</div>
+                                                <div class="text-xs text-muted">Xác nhận thủ công</div>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                            <span class="badge">Tắt</span>
+                                            <button class="btn btn-sm btn-outline">Cấu hình</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pricing Settings -->
+                        <div class="card" style="margin-bottom: var(--space-lg);" id="pricing">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">💰 Giá & Phụ phí</h3>
+                            </div>
+                            <div class="card-body">
+                                <h4 style="margin-bottom: var(--space-md);">Thuế & Phí bắt buộc</h4>
+                                <div
+                                    style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); margin-bottom: var(--space-lg);">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label class="form-label">Thuế VAT (%)</label>
+                                        <input type="number" class="form-input" value="10">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label class="form-label">Phí sân bay (VNĐ)</label>
+                                        <input type="number" class="form-input" value="100000">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label class="form-label">Phí an ninh (VNĐ)</label>
+                                        <input type="number" class="form-input" value="20000">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label class="form-label">Phí nhiên liệu (VNĐ)</label>
+                                        <input type="number" class="form-input" value="50000">
+                                    </div>
+                                </div>
+
+                                <h4 style="margin-bottom: var(--space-md);">Phụ phí ghế</h4>
+                                <div
+                                    style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md);">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label class="form-label">Ghế cửa sổ (VNĐ)</label>
+                                        <input type="number" class="form-input" value="50000">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label class="form-label">Ghế lối đi (VNĐ)</label>
+                                        <input type="number" class="form-input" value="30000">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label class="form-label">Ghế thoát hiểm (VNĐ)</label>
+                                        <input type="number" class="form-input" value="100000">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Email Settings -->
+                        <div class="card" style="margin-bottom: var(--space-lg);" id="email">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">📧 Email & Thông báo</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">SMTP Server</label>
+                                        <input type="text" class="form-input" value="smtp.gmail.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">SMTP Port</label>
+                                        <input type="number" class="form-input" value="587">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Email gửi đi</label>
+                                    <input type="email" class="form-input" value="noreply@skybooker.vn">
+                                </div>
+
+                                <h4 style="margin: var(--space-lg) 0 var(--space-md);">Thông báo tự động</h4>
+                                <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                                    <label class="form-check">
+                                        <input type="checkbox" checked>
+                                        <span>Gửi email xác nhận đặt chỗ</span>
+                                    </label>
+                                    <label class="form-check">
+                                        <input type="checkbox" checked>
+                                        <span>Gửi email e-ticket sau thanh toán</span>
+                                    </label>
+                                    <label class="form-check">
+                                        <input type="checkbox" checked>
+                                        <span>Nhắc nhở check-in online (24h trước)</span>
+                                    </label>
+                                    <label class="form-check">
+                                        <input type="checkbox" checked>
+                                        <span>Thông báo thay đổi lịch bay</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Settings -->
+                        <div class="card" style="margin-bottom: var(--space-lg);" id="security">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">🔒 Bảo mật</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label class="form-label">Thời gian hết phiên đăng nhập (phút)</label>
+                                    <input type="number" class="form-input" value="30" style="max-width: 150px;">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Số lần đăng nhập sai tối đa</label>
+                                    <input type="number" class="form-input" value="5" style="max-width: 150px;">
+                                    <div class="form-hint">Sau số lần này, tài khoản sẽ bị khóa tạm thời</div>
+                                </div>
+
+                                <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                                    <label class="form-check">
+                                        <input type="checkbox" checked>
+                                        <span>Yêu cầu xác thực 2 yếu tố cho Admin</span>
+                                    </label>
+                                    <label class="form-check">
+                                        <input type="checkbox">
+                                        <span>Yêu cầu xác thực 2 yếu tố cho khách hàng</span>
+                                    </label>
+                                    <label class="form-check">
+                                        <input type="checkbox" checked>
+                                        <span>Bắt buộc HTTPS</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Save Button -->
+                        <div style="display: flex; justify-content: flex-end; gap: var(--space-md);">
+                            <button class="btn btn-secondary">Hủy thay đổi</button>
+                            <button class="btn btn-primary btn-lg">💾 Lưu cài đặt</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="admin-overlay"></div>
+    <script src="../js/wireframe.js"></script>
+</body>
+
+</html>

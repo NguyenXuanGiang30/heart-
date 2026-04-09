@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý máy bay - SkyBooker Admin</title>
+    <link rel="stylesheet" href="../css/wireframe.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-sidebar-logo">
+                    <span class="logo-icon" style="background: white; color: var(--accent);">✈</span>
+                    SkyBooker Admin
+                </a>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tổng quan</div>
+                    <a href="dashboard.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hạ tầng</div>
+                    <a href="airports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🏢</span>
+                        Sân bay
+                    </a>
+                    <a href="aircrafts.html" class="admin-nav-link active">
+                        <span class="admin-nav-icon">✈</span>
+                        Máy bay
+                    </a>
+                    <a href="seat-map.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💺</span>
+                        Sơ đồ ghế
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Vận hành</div>
+                    <a href="flights.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🛫</span>
+                        Chuyến bay
+                    </a>
+                    <a href="bookings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📋</span>
+                        Đặt chỗ
+                    </a>
+                    <a href="tickets.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🎫</span>
+                        Vé
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tài chính</div>
+                    <a href="payments.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💳</span>
+                        Thanh toán
+                    </a>
+                    <a href="reports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📈</span>
+                        Báo cáo
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hệ thống</div>
+                    <a href="users.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">👥</span>
+                        Người dùng
+                    </a>
+                    <a href="settings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">⚙</span>
+                        Cài đặt
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost admin-sidebar-toggle">☰</button>
+                    <h2 style="margin: 0; font-size: 18px;">Quản lý máy bay</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost">🔔</button>
+                    <div class="dropdown">
+                        <button class="btn btn-ghost dropdown-trigger">👤 Admin ▼</button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">Thông tin tài khoản</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../login.html" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Page Header -->
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+                    <div>
+                        <h1 style="margin: 0 0 var(--space-xs);">Danh sách máy bay</h1>
+                        <p class="text-muted" style="margin: 0;">Quản lý đội bay và cấu hình ghế ngồi</p>
+                    </div>
+                    <button class="btn btn-primary" data-modal="add-aircraft-modal">
+                        + Thêm máy bay
+                    </button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Tổng máy bay</div>
+                        <div class="kpi-value">15</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Đang hoạt động</div>
+                        <div class="kpi-value" style="color: #2E7D32;">12</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Đang bảo trì</div>
+                        <div class="kpi-value" style="color: #FF9800;">2</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Ngừng hoạt động</div>
+                        <div class="kpi-value" style="color: #D32F2F;">1</div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card" style="margin-bottom: var(--space-lg);">
+                    <div class="card-body">
+                        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: flex-end;">
+                            <div class="form-group" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                                <label class="form-label">Tìm kiếm</label>
+                                <input type="text" class="form-input" placeholder="Số đăng ký, model...">
+                            </div>
+                            <div class="form-group" style="width: 150px; margin-bottom: 0;">
+                                <label class="form-label">Nhà sản xuất</label>
+                                <select class="form-select">
+                                    <option selected>Tất cả</option>
+                                    <option>Airbus</option>
+                                    <option>Boeing</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="width: 150px; margin-bottom: 0;">
+                                <label class="form-label">Trạng thái</label>
+                                <select class="form-select">
+                                    <option selected>Tất cả</option>
+                                    <option>Hoạt động</option>
+                                    <option>Bảo trì</option>
+                                    <option>Ngừng</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-secondary">Lọc</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aircraft Cards -->
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: var(--space-lg);">
+                    <!-- Aircraft 1 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h3 style="margin: 0;">VN-A868</h3>
+                                    <span class="text-sm text-muted">Airbus A321-200</span>
+                                </div>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md);">
+                                <div>
+                                    <div class="text-xs text-muted">Tổng ghế</div>
+                                    <div class="font-medium">180</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Năm sản xuất</div>
+                                    <div class="font-medium">2019</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Business</div>
+                                    <div class="font-medium">8 ghế</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Economy</div>
+                                    <div class="font-medium">172 ghế</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: var(--space-sm);">
+                                <a href="seat-map.html?aircraft=VN-A868" class="btn btn-sm btn-outline"
+                                    style="flex: 1;">Xem sơ đồ ghế</a>
+                                <button class="btn btn-sm btn-ghost">✏</button>
+                                <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aircraft 2 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h3 style="margin: 0;">VN-A866</h3>
+                                    <span class="text-sm text-muted">Boeing 787-9</span>
+                                </div>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md);">
+                                <div>
+                                    <div class="text-xs text-muted">Tổng ghế</div>
+                                    <div class="font-medium">274</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Năm sản xuất</div>
+                                    <div class="font-medium">2020</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Business</div>
+                                    <div class="font-medium">28 ghế</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Economy</div>
+                                    <div class="font-medium">246 ghế</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: var(--space-sm);">
+                                <a href="seat-map.html?aircraft=VN-A866" class="btn btn-sm btn-outline"
+                                    style="flex: 1;">Xem sơ đồ ghế</a>
+                                <button class="btn btn-sm btn-ghost">✏</button>
+                                <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aircraft 3 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h3 style="margin: 0;">VN-A891</h3>
+                                    <span class="text-sm text-muted">Airbus A350-900</span>
+                                </div>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md);">
+                                <div>
+                                    <div class="text-xs text-muted">Tổng ghế</div>
+                                    <div class="font-medium">305</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Năm sản xuất</div>
+                                    <div class="font-medium">2021</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Business</div>
+                                    <div class="font-medium">29 ghế</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Economy</div>
+                                    <div class="font-medium">276 ghế</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: var(--space-sm);">
+                                <a href="seat-map.html" class="btn btn-sm btn-outline" style="flex: 1;">Xem sơ đồ
+                                    ghế</a>
+                                <button class="btn btn-sm btn-ghost">✏</button>
+                                <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aircraft 4 - Maintenance -->
+                    <div class="card" style="border-color: #FF9800;">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h3 style="margin: 0;">VN-A870</h3>
+                                    <span class="text-sm text-muted">Airbus A321-200</span>
+                                </div>
+                                <span class="badge badge-warning">Bảo trì</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-warning" style="margin-bottom: var(--space-md);">
+                                <div class="alert-content">
+                                    <div class="text-sm">🔧 Bảo trì định kỳ đến 25/01/2026</div>
+                                </div>
+                            </div>
+                            <div
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md);">
+                                <div>
+                                    <div class="text-xs text-muted">Tổng ghế</div>
+                                    <div class="font-medium">180</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Năm sản xuất</div>
+                                    <div class="font-medium">2018</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: var(--space-sm);">
+                                <button class="btn btn-sm btn-outline btn-block">Chi tiết bảo trì</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aircraft 5 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h3 style="margin: 0;">VN-A512</h3>
+                                    <span class="text-sm text-muted">ATR 72-500</span>
+                                </div>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md);">
+                                <div>
+                                    <div class="text-xs text-muted">Tổng ghế</div>
+                                    <div class="font-medium">68</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Năm sản xuất</div>
+                                    <div class="font-medium">2015</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Business</div>
+                                    <div class="font-medium">0 ghế</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Economy</div>
+                                    <div class="font-medium">68 ghế</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: var(--space-sm);">
+                                <a href="seat-map.html" class="btn btn-sm btn-outline" style="flex: 1;">Xem sơ đồ
+                                    ghế</a>
+                                <button class="btn btn-sm btn-ghost">✏</button>
+                                <button class="btn btn-sm btn-ghost" style="color: #D32F2F;">🗑</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aircraft 6 - Inactive -->
+                    <div class="card" style="opacity: 0.6;">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h3 style="margin: 0;">VN-A301</h3>
+                                    <span class="text-sm text-muted">Airbus A320</span>
+                                </div>
+                                <span class="badge badge-error">Ngừng HĐ</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md);">
+                                <div>
+                                    <div class="text-xs text-muted">Tổng ghế</div>
+                                    <div class="font-medium">150</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Năm sản xuất</div>
+                                    <div class="font-medium">2010</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: var(--space-sm);">
+                                <button class="btn btn-sm btn-outline btn-block">Kích hoạt lại</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Aircraft Modal -->
+    <div class="modal-overlay" id="add-aircraft-modal">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Thêm máy bay mới</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Số đăng ký <span style="color: #D32F2F;">*</span></label>
+                            <input type="text" class="form-input" placeholder="VD: VN-A868">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nhà sản xuất <span style="color: #D32F2F;">*</span></label>
+                            <select class="form-select">
+                                <option>Airbus</option>
+                                <option>Boeing</option>
+                                <option>ATR</option>
+                                <option>Embraer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Model <span style="color: #D32F2F;">*</span></label>
+                            <input type="text" class="form-input" placeholder="VD: A321-200">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Năm sản xuất</label>
+                            <input type="number" class="form-input" placeholder="2020" min="2000" max="2030">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Cấu hình ghế</label>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md);">
+                            <div>
+                                <label class="text-xs text-muted">First Class</label>
+                                <input type="number" class="form-input" placeholder="0" value="0">
+                            </div>
+                            <div>
+                                <label class="text-xs text-muted">Business</label>
+                                <input type="number" class="form-input" placeholder="8" value="8">
+                            </div>
+                            <div>
+                                <label class="text-xs text-muted">Economy</label>
+                                <input type="number" class="form-input" placeholder="172" value="172">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Trạng thái</label>
+                        <select class="form-select">
+                            <option>Hoạt động</option>
+                            <option>Bảo trì</option>
+                            <option>Ngừng hoạt động</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Hủy</button>
+                <button class="btn btn-primary">Thêm máy bay</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-overlay"></div>
+    <script src="../js/wireframe.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ đồ ghế - SkyBooker Admin</title>
+    <link rel="stylesheet" href="../css/wireframe.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-sidebar-logo">
+                    <span class="logo-icon" style="background: white; color: var(--accent);">✈</span>
+                    SkyBooker Admin
+                </a>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tổng quan</div>
+                    <a href="dashboard.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hạ tầng</div>
+                    <a href="airports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🏢</span>
+                        Sân bay
+                    </a>
+                    <a href="aircrafts.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">✈</span>
+                        Máy bay
+                    </a>
+                    <a href="seat-map.html" class="admin-nav-link active">
+                        <span class="admin-nav-icon">💺</span>
+                        Sơ đồ ghế
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Vận hành</div>
+                    <a href="flights.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🛫</span>
+                        Chuyến bay
+                    </a>
+                    <a href="bookings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📋</span>
+                        Đặt chỗ
+                    </a>
+                    <a href="tickets.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🎫</span>
+                        Vé
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tài chính</div>
+                    <a href="payments.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💳</span>
+                        Thanh toán
+                    </a>
+                    <a href="reports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📈</span>
+                        Báo cáo
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hệ thống</div>
+                    <a href="users.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">👥</span>
+                        Người dùng
+                    </a>
+                    <a href="settings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">⚙</span>
+                        Cài đặt
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost admin-sidebar-toggle">☰</button>
+                    <h2 style="margin: 0; font-size: 18px;">Quản lý sơ đồ ghế</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost">🔔</button>
+                    <div class="dropdown">
+                        <button class="btn btn-ghost dropdown-trigger">👤 Admin ▼</button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">Thông tin tài khoản</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../login.html" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Selection -->
+                <div class="card" style="margin-bottom: var(--space-lg);">
+                    <div class="card-body">
+                        <div style="display: flex; gap: var(--space-lg); align-items: flex-end; flex-wrap: wrap;">
+                            <div class="form-group" style="width: 250px; margin-bottom: 0;">
+                                <label class="form-label">Chọn máy bay</label>
+                                <select class="form-select">
+                                    <option selected>VN-A868 (Airbus A321-200)</option>
+                                    <option>VN-A866 (Boeing 787-9)</option>
+                                    <option>VN-A891 (Airbus A350-900)</option>
+                                    <option>VN-A512 (ATR 72-500)</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="width: 250px; margin-bottom: 0;">
+                                <label class="form-label">Xem theo chuyến bay (tùy chọn)</label>
+                                <select class="form-select">
+                                    <option selected>-- Không chọn (xem cấu hình gốc) --</option>
+                                    <option>VN123 (20/01/2026 06:00)</option>
+                                    <option>VN321 (20/01/2026 19:00)</option>
+                                    <option>VN888 (20/01/2026 10:00)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-secondary">Xem sơ đồ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: var(--space-xl);">
+                    <!-- Seat Map -->
+                    <div style="flex: 1;">
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h3 style="margin: 0;">Sơ đồ ghế VN-A868</h3>
+                                        <span class="text-sm text-muted">Airbus A321-200 • 180 ghế</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-primary">✏ Chỉnh sửa sơ đồ</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Legend -->
+                                <div class="seat-legend" style="margin-bottom: var(--space-lg);">
+                                    <div class="seat-legend-item">
+                                        <div class="seat-legend-box" style="background: #FFD54F;"></div>
+                                        <span>Business</span>
+                                    </div>
+                                    <div class="seat-legend-item">
+                                        <div class="seat-legend-box"></div>
+                                        <span>Economy</span>
+                                    </div>
+                                    <div class="seat-legend-item">
+                                        <div class="seat-legend-box" style="background: #FFAB91;"></div>
+                                        <span>Lối thoát hiểm</span>
+                                    </div>
+                                    <div class="seat-legend-item">
+                                        <div class="seat-legend-box" style="background: var(--accent);"></div>
+                                        <span>Đã chọn</span>
+                                    </div>
+                                    <div class="seat-legend-item">
+                                        <div class="seat-legend-box" style="background: var(--border-color);"></div>
+                                        <span>Đã đặt</span>
+                                    </div>
+                                    <div class="seat-legend-item">
+                                        <div class="seat-legend-box" style="background: #EF5350;"></div>
+                                        <span>Bị khóa</span>
+                                    </div>
+                                </div>
+
+                                <!-- Airplane shape -->
+                                <div style="max-width: 350px; margin: 0 auto;">
+                                    <!-- Cockpit -->
+                                    <div
+                                        style="background: var(--bg-gray); height: 40px; border-radius: 50% 50% 0 0; margin-bottom: var(--space-md); display: flex; align-items: center; justify-content: center;">
+                                        <span class="text-xs text-muted">🛩 COCKPIT</span>
+                                    </div>
+
+                                    <!-- Business Class -->
+                                    <div
+                                        style="background: #FFF8E1; padding: var(--space-md); border-radius: var(--radius-md); margin-bottom: var(--space-md);">
+                                        <div class="text-xs text-center text-muted"
+                                            style="margin-bottom: var(--space-sm);">BUSINESS CLASS</div>
+                                        <div class="seat-map">
+                                            <div class="seat-row">
+                                                <div class="seat"
+                                                    style="background: none; border: none; width: 36px; font-weight: 600; font-size: 11px;">
+                                                    A</div>
+                                                <div class="seat"
+                                                    style="background: none; border: none; width: 36px; font-weight: 600; font-size: 11px;">
+                                                    B</div>
+                                                <div class="seat-aisle" style="width: 30px;"></div>
+                                                <div class="seat"
+                                                    style="background: none; border: none; width: 36px; font-weight: 600; font-size: 11px;">
+                                                    D</div>
+                                                <div class="seat"
+                                                    style="background: none; border: none; width: 36px; font-weight: 600; font-size: 11px;">
+                                                    E</div>
+                                            </div>
+                                            <div class="seat-row">
+                                                <div class="seat seat-taken"
+                                                    style="width: 36px; height: 32px; background: #FFD54F; border-color: #FFC107;">
+                                                    1A</div>
+                                                <div class="seat"
+                                                    style="width: 36px; height: 32px; background: #FFF8E1; border-color: #FFD54F;">
+                                                    1B</div>
+                                                <div class="seat-aisle" style="width: 30px; font-size: 11px;">1</div>
+                                                <div class="seat seat-taken"
+                                                    style="width: 36px; height: 32px; background: #FFD54F; border-color: #FFC107;">
+                                                    1D</div>
+                                                <div class="seat"
+                                                    style="width: 36px; height: 32px; background: #FFF8E1; border-color: #FFD54F;">
+                                                    1E</div>
+                                            </div>
+                                            <div class="seat-row">
+                                                <div class="seat seat-taken"
+                                                    style="width: 36px; height: 32px; background: #FFD54F; border-color: #FFC107;">
+                                                    2A</div>
+                                                <div class="seat seat-taken"
+                                                    style="width: 36px; height: 32px; background: #FFD54F; border-color: #FFC107;">
+                                                    2B</div>
+                                                <div class="seat-aisle" style="width: 30px; font-size: 11px;">2</div>
+                                                <div class="seat"
+                                                    style="width: 36px; height: 32px; background: #FFF8E1; border-color: #FFD54F;">
+                                                    2D</div>
+                                                <div class="seat seat-taken"
+                                                    style="width: 36px; height: 32px; background: #FFD54F; border-color: #FFC107;">
+                                                    2E</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Economy Class -->
+                                    <div
+                                        style="background: var(--bg-light); padding: var(--space-md); border-radius: var(--radius-md);">
+                                        <div class="text-xs text-center text-muted"
+                                            style="margin-bottom: var(--space-sm);">ECONOMY CLASS</div>
+                                        <div class="seat-map">
+                                            <!-- Header -->
+                                            <div class="seat-row">
+                                                <div class="seat"
+                                                    style="background: none; border: none; width: 32px; font-weight: 600; font-size: 10px;">
+                                                    A</div>
+                                                <div class="seat"
+                                                    style="background: none; border: none; width: 32px; font-weight: 600; font-size: 10px;">
+                                                    B</div>
+                                                <div class="seat"
+                                                    style="background: none; border: none; width: 32px; font-weight: 600; font-size: 10px;">
+                                                    C</div>
+                                                <div class="seat-aisle" style="width: 24px;"></div>
+                                                <div class="seat"
+                                                    style="background: none; border: none; width: 32px; font-weight: 600; font-size: 10px;">
+                                                    D</div>
+                                                <div class="seat"
+                                                    style="background: none; border: none; width: 32px; font-weight: 600; font-size: 10px;">
+                                                    E</div>
+                                                <div class="seat"
+                                                    style="background: none; border: none; width: 32px; font-weight: 600; font-size: 10px;">
+                                                    F</div>
+                                            </div>
+                                            <!-- Rows 3-8 -->
+                                            <div class="seat-row">
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">3A</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">3B</div>
+                                                <div class="seat" style="width: 32px; height: 28px;">3C</div>
+                                                <div class="seat-aisle" style="width: 24px; font-size: 10px;">3</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">3D</div>
+                                                <div class="seat" style="width: 32px; height: 28px;">3E</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">3F</div>
+                                            </div>
+                                            <div class="seat-row">
+                                                <div class="seat" style="width: 32px; height: 28px;">4A</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">4B</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">4C</div>
+                                                <div class="seat-aisle" style="width: 24px; font-size: 10px;">4</div>
+                                                <div class="seat" style="width: 32px; height: 28px;">4D</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">4E</div>
+                                                <div class="seat" style="width: 32px; height: 28px;">4F</div>
+                                            </div>
+                                            <div class="seat-row">
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">5A</div>
+                                                <div class="seat" style="width: 32px; height: 28px;">5B</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">5C</div>
+                                                <div class="seat-aisle" style="width: 24px; font-size: 10px;">5</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">5D</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">5E</div>
+                                                <div class="seat" style="width: 32px; height: 28px;">5F</div>
+                                            </div>
+                                            <!-- Emergency Exit Row -->
+                                            <div style="padding: var(--space-xs) 0; text-align: center;">
+                                                <span class="text-xs text-muted">← LỐI THOÁT HIỂM →</span>
+                                            </div>
+                                            <div class="seat-row">
+                                                <div class="seat seat-exit"
+                                                    style="width: 32px; height: 28px; background: #FFAB91;">10A</div>
+                                                <div class="seat seat-exit"
+                                                    style="width: 32px; height: 28px; background: #FFAB91;">10B</div>
+                                                <div class="seat seat-exit seat-taken"
+                                                    style="width: 32px; height: 28px; background: var(--border-color);">
+                                                    10C</div>
+                                                <div class="seat-aisle" style="width: 24px; font-size: 10px;">10</div>
+                                                <div class="seat seat-exit"
+                                                    style="width: 32px; height: 28px; background: #FFAB91;">10D</div>
+                                                <div class="seat seat-exit seat-taken"
+                                                    style="width: 32px; height: 28px; background: var(--border-color);">
+                                                    10E</div>
+                                                <div class="seat seat-exit"
+                                                    style="width: 32px; height: 28px; background: #FFAB91;">10F</div>
+                                            </div>
+                                            <!-- More rows -->
+                                            <div class="seat-row">
+                                                <div class="seat" style="width: 32px; height: 28px;">11A</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">11B
+                                                </div>
+                                                <div class="seat" style="width: 32px; height: 28px;">11C</div>
+                                                <div class="seat-aisle" style="width: 24px; font-size: 10px;">11</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">11D
+                                                </div>
+                                                <div class="seat" style="width: 32px; height: 28px;">11E</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">11F
+                                                </div>
+                                            </div>
+                                            <div class="seat-row">
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">12A
+                                                </div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">12B
+                                                </div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">12C
+                                                </div>
+                                                <div class="seat-aisle" style="width: 24px; font-size: 10px;">12</div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">12D
+                                                </div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">12E
+                                                </div>
+                                                <div class="seat seat-taken" style="width: 32px; height: 28px;">12F
+                                                </div>
+                                            </div>
+                                            <div style="padding: var(--space-sm); text-align: center;">
+                                                <span class="text-xs text-muted">... (còn 20 hàng nữa)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats & Info -->
+                    <div style="width: 320px; flex-shrink: 0;">
+                        <!-- Statistics -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">Thống kê ghế</h3>
+                            </div>
+                            <div class="card-body">
+                                <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                            <span class="text-sm">Business Class</span>
+                                            <span class="font-medium">6/8</span>
+                                        </div>
+                                        <div
+                                            style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 75%; height: 100%; background: #FFD54F;"></div>
+                                        </div>
+                                        <div class="text-xs text-muted">75% • Còn 2 ghế</div>
+                                    </div>
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                            <span class="text-sm">Economy Class</span>
+                                            <span class="font-medium">159/172</span>
+                                        </div>
+                                        <div
+                                            style="height: 8px; background: var(--bg-gray); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 92%; height: 100%; background: var(--accent);"></div>
+                                        </div>
+                                        <div class="text-xs text-muted">92% • Còn 13 ghế</div>
+                                    </div>
+                                    <div
+                                        style="border-top: 1px solid var(--border-color); padding-top: var(--space-md);">
+                                        <div style="display: flex; justify-content: space-between;">
+                                            <span class="font-medium">Tổng cộng</span>
+                                            <span class="font-bold">165/180</span>
+                                        </div>
+                                        <div class="text-sm text-muted">Load factor: 91.7%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Seat Info (on click) -->
+                        <div class="card" style="margin-bottom: var(--space-lg);">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">Thông tin ghế 10A</h3>
+                            </div>
+                            <div class="card-body">
+                                <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span class="text-muted">Hàng</span>
+                                        <span>10</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span class="text-muted">Vị trí</span>
+                                        <span>Cửa sổ (A)</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span class="text-muted">Hạng ghế</span>
+                                        <span>Economy</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span class="text-muted">Loại</span>
+                                        <span class="badge badge-warning">Lối thoát hiểm</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span class="text-muted">Trạng thái</span>
+                                        <span class="badge badge-success">Còn trống</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span class="text-muted">Phụ phí</span>
+                                        <span>+100.000₫</span>
+                                    </div>
+                                </div>
+                                <div style="margin-top: var(--space-md); display: flex; gap: var(--space-sm);">
+                                    <button class="btn btn-sm btn-secondary" style="flex: 1;">Khóa ghế</button>
+                                    <button class="btn btn-sm btn-outline" style="flex: 1;">Sửa giá</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">Thao tác nhanh</h3>
+                            </div>
+                            <div class="card-body">
+                                <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                                    <button class="btn btn-outline btn-block">🔒 Khóa tất cả ghế trống</button>
+                                    <button class="btn btn-outline btn-block">🔓 Mở khóa tất cả</button>
+                                    <button class="btn btn-outline btn-block">📥 Xuất sơ đồ (PDF)</button>
+                                    <button class="btn btn-outline btn-block">⚙ Cấu hình hạng ghế</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="admin-overlay"></div>
+    <script src="../js/wireframe.js"></script>
+</body>
+
+</html>

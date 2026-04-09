@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý chuyến bay - SkyBooker Admin</title>
+    <link rel="stylesheet" href="../css/wireframe.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-sidebar-logo">
+                    <span class="logo-icon" style="background: white; color: var(--accent);">✈</span>
+                    SkyBooker Admin
+                </a>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tổng quan</div>
+                    <a href="dashboard.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hạ tầng</div>
+                    <a href="airports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🏢</span>
+                        Sân bay
+                    </a>
+                    <a href="aircrafts.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">✈</span>
+                        Máy bay
+                    </a>
+                    <a href="seat-map.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💺</span>
+                        Sơ đồ ghế
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Vận hành</div>
+                    <a href="flights.html" class="admin-nav-link active">
+                        <span class="admin-nav-icon">🛫</span>
+                        Chuyến bay
+                    </a>
+                    <a href="bookings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📋</span>
+                        Đặt chỗ
+                    </a>
+                    <a href="tickets.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">🎫</span>
+                        Vé
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Tài chính</div>
+                    <a href="payments.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">💳</span>
+                        Thanh toán
+                    </a>
+                    <a href="reports.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">📈</span>
+                        Báo cáo
+                    </a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <div class="admin-nav-title">Hệ thống</div>
+                    <a href="users.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">👥</span>
+                        Người dùng
+                    </a>
+                    <a href="settings.html" class="admin-nav-link">
+                        <span class="admin-nav-icon">⚙</span>
+                        Cài đặt
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost admin-sidebar-toggle">☰</button>
+                    <h2 style="margin: 0; font-size: 18px;">Quản lý chuyến bay</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <button class="btn btn-ghost">🔔</button>
+                    <div class="dropdown">
+                        <button class="btn btn-ghost dropdown-trigger">👤 Admin ▼</button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">Thông tin tài khoản</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../login.html" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Page Header -->
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+                    <div>
+                        <h1 style="margin: 0 0 var(--space-xs);">Danh sách chuyến bay</h1>
+                        <p class="text-muted" style="margin: 0;">Quản lý lịch bay và trạng thái chuyến bay</p>
+                    </div>
+                    <button class="btn btn-primary" data-modal="add-flight-modal">
+                        + Tạo chuyến bay
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Hôm nay</div>
+                        <div class="kpi-value">24</div>
+                        <div class="kpi-change">chuyến bay</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Đúng giờ</div>
+                        <div class="kpi-value" style="color: #2E7D32;">21</div>
+                        <div class="kpi-change">87.5%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Delay</div>
+                        <div class="kpi-value" style="color: #FF9800;">2</div>
+                        <div class="kpi-change">8.3%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Hủy</div>
+                        <div class="kpi-value" style="color: #D32F2F;">1</div>
+                        <div class="kpi-change">4.2%</div>
+                    </div>
+                </div>
+
+                <!-- Tabs & Filters -->
+                <div class="card" style="margin-bottom: var(--space-lg);">
+                    <div class="card-header" style="padding-bottom: 0; border-bottom: none;">
+                        <div class="tabs" style="margin-bottom: calc(-1 * var(--space-md));">
+                            <button class="tab active">Tất cả</button>
+                            <button class="tab">Hôm nay</button>
+                            <button class="tab">Ngày mai</button>
+                            <button class="tab">Tuần này</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: flex-end;">
+                            <div class="form-group" style="flex: 1; min-width: 150px; margin-bottom: 0;">
+                                <label class="form-label">Số hiệu</label>
+                                <input type="text" class="form-input" placeholder="VN123">
+                            </div>
+                            <div class="form-group" style="width: 120px; margin-bottom: 0;">
+                                <label class="form-label">Từ</label>
+                                <select class="form-select">
+                                    <option>Tất cả</option>
+                                    <option>HAN</option>
+                                    <option>SGN</option>
+                                    <option>DAD</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="width: 120px; margin-bottom: 0;">
+                                <label class="form-label">Đến</label>
+                                <select class="form-select">
+                                    <option>Tất cả</option>
+                                    <option>HAN</option>
+                                    <option>SGN</option>
+                                    <option>DAD</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="width: 150px; margin-bottom: 0;">
+                                <label class="form-label">Ngày</label>
+                                <input type="date" class="form-input" value="2026-01-20">
+                            </div>
+                            <div class="form-group" style="width: 130px; margin-bottom: 0;">
+                                <label class="form-label">Trạng thái</label>
+                                <select class="form-select">
+                                    <option>Tất cả</option>
+                                    <option>Lên lịch</option>
+                                    <option>Đang bay</option>
+                                    <option>Đã đến</option>
+                                    <option>Delay</option>
+                                    <option>Hủy</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-secondary">Lọc</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flights Table -->
+                <div class="card">
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-container" style="border: none; border-radius: 0;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Số hiệu</th>
+                                        <th>Tuyến</th>
+                                        <th>Ngày</th>
+                                        <th>Khởi hành</th>
+                                        <th>Đến</th>
+                                        <th>Máy bay</th>
+                                        <th>Ghế bán</th>
+                                        <th>Load</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="font-bold">VN123</span></td>
+                                        <td>HAN → SGN</td>
+                                        <td>20/01/2026</td>
+                                        <td>06:00</td>
+                                        <td>08:10</td>
+                                        <td>VN-A868 (A321)</td>
+                                        <td>165/180</td>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <div
+                                                    style="width: 50px; height: 6px; background: var(--bg-gray); border-radius: 3px; overflow: hidden;">
+                                                    <div style="width: 92%; height: 100%; background: #2E7D32;"></div>
+                                                </div>
+                                                <span class="text-xs">92%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-success">Đúng giờ</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost"
+                                                data-modal="flight-detail-modal">👁</button>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-bold">VN456</span></td>
+                                        <td>SGN → DAD</td>
+                                        <td>20/01/2026</td>
+                                        <td>14:30</td>
+                                        <td>15:55</td>
+                                        <td>VN-A866 (787)</td>
+                                        <td>210/274</td>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <div
+                                                    style="width: 50px; height: 6px; background: var(--bg-gray); border-radius: 3px; overflow: hidden;">
+                                                    <div style="width: 77%; height: 100%; background: #FF9800;"></div>
+                                                </div>
+                                                <span class="text-xs">77%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-info">Lên lịch</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-bold">VN789</span></td>
+                                        <td>DAD → HAN</td>
+                                        <td>20/01/2026</td>
+                                        <td>16:30</td>
+                                        <td>18:00</td>
+                                        <td>VN-A891 (A350)</td>
+                                        <td>280/305</td>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <div
+                                                    style="width: 50px; height: 6px; background: var(--bg-gray); border-radius: 3px; overflow: hidden;">
+                                                    <div style="width: 92%; height: 100%; background: #2E7D32;"></div>
+                                                </div>
+                                                <span class="text-xs">92%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-warning">Delay 15p</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-bold">VN321</span></td>
+                                        <td>HAN → PQC</td>
+                                        <td>20/01/2026</td>
+                                        <td>19:00</td>
+                                        <td>21:30</td>
+                                        <td>VN-A868 (A321)</td>
+                                        <td>145/180</td>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <div
+                                                    style="width: 50px; height: 6px; background: var(--bg-gray); border-radius: 3px; overflow: hidden;">
+                                                    <div style="width: 81%; height: 100%; background: #FF9800;"></div>
+                                                </div>
+                                                <span class="text-xs">81%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-info">Lên lịch</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                            <button class="btn btn-sm btn-ghost">✏</button>
+                                        </td>
+                                    </tr>
+                                    <tr style="opacity: 0.6;">
+                                        <td><span class="font-bold">VN654</span></td>
+                                        <td>SGN → CXR</td>
+                                        <td>20/01/2026</td>
+                                        <td>08:00</td>
+                                        <td>09:00</td>
+                                        <td>VN-A512 (ATR)</td>
+                                        <td>50/68</td>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <div
+                                                    style="width: 50px; height: 6px; background: var(--bg-gray); border-radius: 3px; overflow: hidden;">
+                                                    <div style="width: 74%; height: 100%; background: #FF9800;"></div>
+                                                </div>
+                                                <span class="text-xs">74%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-error">Đã hủy</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="font-bold">VN888</span></td>
+                                        <td>HAN → DAD</td>
+                                        <td>20/01/2026</td>
+                                        <td>10:00</td>
+                                        <td>11:20</td>
+                                        <td>VN-A868 (A321)</td>
+                                        <td>180/180</td>
+                                        <td>
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <div
+                                                    style="width: 50px; height: 6px; background: var(--bg-gray); border-radius: 3px; overflow: hidden;">
+                                                    <div style="width: 100%; height: 100%; background: #2E7D32;"></div>
+                                                </div>
+                                                <span class="text-xs">100%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge">Đã bay</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-ghost">👁</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer"
+                        style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="text-sm text-muted">Hiển thị 6 / 24 chuyến bay</span>
+                        <div class="pagination">
+                            <button class="pagination-btn" disabled>←</button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">3</button>
+                            <button class="pagination-btn">4</button>
+                            <button class="pagination-btn">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Flight Modal -->
+    <div class="modal-overlay" id="add-flight-modal">
+        <div class="modal" style="max-width: 650px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Tạo chuyến bay mới</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Số hiệu chuyến bay <span style="color: #D32F2F;">*</span></label>
+                            <input type="text" class="form-input" placeholder="VN123">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Máy bay <span style="color: #D32F2F;">*</span></label>
+                            <select class="form-select">
+                                <option>VN-A868 (Airbus A321)</option>
+                                <option>VN-A866 (Boeing 787-9)</option>
+                                <option>VN-A891 (Airbus A350)</option>
+                                <option>VN-A512 (ATR 72-500)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Điểm đi <span style="color: #D32F2F;">*</span></label>
+                            <select class="form-select">
+                                <option>HAN - Nội Bài</option>
+                                <option>SGN - Tân Sơn Nhất</option>
+                                <option>DAD - Đà Nẵng</option>
+                                <option>CXR - Cam Ranh</option>
+                                <option>PQC - Phú Quốc</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Điểm đến <span style="color: #D32F2F;">*</span></label>
+                            <select class="form-select">
+                                <option>SGN - Tân Sơn Nhất</option>
+                                <option>HAN - Nội Bài</option>
+                                <option>DAD - Đà Nẵng</option>
+                                <option>CXR - Cam Ranh</option>
+                                <option>PQC - Phú Quốc</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Ngày bay <span style="color: #D32F2F;">*</span></label>
+                            <input type="date" class="form-input" value="2026-01-25">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Giờ khởi hành <span style="color: #D32F2F;">*</span></label>
+                            <input type="time" class="form-input" value="06:00">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Giờ đến dự kiến</label>
+                            <input type="time" class="form-input" value="08:10">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Giá vé cơ bản (VNĐ)</label>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md);">
+                            <div>
+                                <label class="text-xs text-muted">Business</label>
+                                <input type="number" class="form-input" placeholder="3,500,000">
+                            </div>
+                            <div>
+                                <label class="text-xs text-muted">Premium Economy</label>
+                                <input type="number" class="form-input" placeholder="2,000,000">
+                            </div>
+                            <div>
+                                <label class="text-xs text-muted">Economy</label>
+                                <input type="number" class="form-input" placeholder="1,200,000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-check">
+                            <input type="checkbox">
+                            <span>Lặp lại hàng tuần</span>
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Hủy</button>
+                <button class="btn btn-primary">Tạo chuyến bay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flight Detail Modal -->
+    <div class="modal-overlay" id="flight-detail-modal">
+        <div class="modal" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Chi tiết chuyến bay VN123</h3>
+                <button class="modal-close" data-modal-close>×</button>
+            </div>
+            <div class="modal-body">
+                <div
+                    style="display: flex; align-items: center; gap: var(--space-xl); padding: var(--space-lg); background: var(--bg-light); border-radius: var(--radius-md); margin-bottom: var(--space-lg);">
+                    <div>
+                        <div class="font-bold" style="font-size: 24px;">06:00</div>
+                        <div class="font-medium">Hà Nội (HAN)</div>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <div style="display: flex; align-items: center; gap: 4px; justify-content: center;">
+                            <div style="flex: 1; height: 2px; background: var(--border-color);"></div>
+                            <div style="font-size: 20px;">✈</div>
+                            <div style="flex: 1; height: 2px; background: var(--border-color);"></div>
+                        </div>
+                        <div class="text-sm text-muted" style="margin-top: var(--space-xs);">2h 10m</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="font-bold" style="font-size: 24px;">08:10</div>
+                        <div class="font-medium">TP.HCM (SGN)</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg);">
+                    <div>
+                        <h4 style="margin-bottom: var(--space-md);">Thông tin chuyến bay</h4>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span class="text-muted">Ngày bay</span>
+                                <span>20/01/2026</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span class="text-muted">Máy bay</span>
+                                <span>VN-A868 (A321)</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span class="text-muted">Cổng</span>
+                                <span>A12</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span class="text-muted">Trạng thái</span>
+                                <span class="badge badge-success">Đúng giờ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: var(--space-md);">Thống kê ghế</h4>
+                        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span class="text-muted">Business</span>
+                                <span>8/8 (100%)</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span class="text-muted">Economy</span>
+                                <span>157/172 (91%)</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-weight: 600;">
+                                <span>Tổng</span>
+                                <span>165/180 (92%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--space-lg);">
+                    <h4 style="margin-bottom: var(--space-md);">Doanh thu</h4>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); padding: var(--space-md); background: var(--bg-light); border-radius: var(--radius-md);">
+                        <div style="text-align: center;">
+                            <div class="text-sm text-muted">Business</div>
+                            <div class="font-bold">28.000.000₫</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="text-sm text-muted">Economy</div>
+                            <div class="font-bold">188.400.000₫</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="text-sm text-muted">Tổng</div>
+                            <div class="font-bold" style="color: var(--accent);">216.400.000₫</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal-close>Đóng</button>
+                <a href="seat-map.html" class="btn btn-outline">Xem sơ đồ ghế</a>
+                <button class="btn btn-primary">Chỉnh sửa</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-overlay"></div>
+    <script src="../js/wireframe.js"></script>
+</body>
+
+</html>

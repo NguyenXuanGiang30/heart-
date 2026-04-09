@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chọn ghế ngồi - SkyBooker</title>
+    <link rel="stylesheet" href="css/wireframe.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✈</span>
+                SkyBooker
+            </a>
+
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Trang chủ</a>
+                <a href="search-results.html" class="nav-link active">Tìm chuyến bay</a>
+                <a href="my-bookings.html" class="nav-link">Quản lý đặt chỗ</a>
+                <a href="check-in.html" class="nav-link">Check-in Online</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-outline">Đăng nhập</a>
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Progress Bar -->
+        <div
+            style="background: var(--bg-light); padding: var(--space-lg) 0; border-bottom: 1px solid var(--border-color);">
+            <div class="container">
+                <div class="progress-bar">
+                    <div class="progress-step completed">
+                        <div class="progress-step-number">✓</div>
+                        <div class="progress-step-label">Chọn chuyến bay</div>
+                    </div>
+                    <div class="progress-step active">
+                        <div class="progress-step-number">2</div>
+                        <div class="progress-step-label">Chọn ghế</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="progress-step-number">3</div>
+                        <div class="progress-step-label">Thông tin hành khách</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="progress-step-number">4</div>
+                        <div class="progress-step-label">Thanh toán</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="container">
+                <div style="display: flex; gap: var(--space-xl); flex-wrap: wrap;">
+                    <!-- Seat Map -->
+                    <div style="flex: 1; min-width: 300px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h3 style="margin: 0;">Chuyến bay VN123</h3>
+                                        <p class="text-sm text-muted" style="margin: 0;">Airbus A321 • HAN → SGN •
+                                            20/01/2026</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="badge badge-success">Còn 45 ghế trống</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Seat Legend -->
+                                <div class="seat-legend" style="margin-bottom: var(--space-lg);">
+                                    <div class="seat-legend-item">
+                                        <div class="seat-legend-box" style="background: var(--bg-white);"></div>
+                                        <span>Còn trống</span>
+                                    </div>
+                                    <div class="seat-legend-item">
+                                        <div class="seat-legend-box seat-selected" style="background: var(--accent);">
+                                        </div>
+                                        <span>Đang chọn</span>
+                                    </div>
+                                    <div class="seat-legend-item">
+                                        <div class="seat-legend-box" style="background: var(--border-color);"></div>
+                                        <span>Đã bán</span>
+                                    </div>
+                                    <div class="seat-legend-item">
+                                        <div class="seat-legend-box"
+                                            style="background: #FFD700; border-color: #FFD700;"></div>
+                                        <span>Cửa thoát hiểm</span>
+                                    </div>
+                                </div>
+
+                                <!-- Aircraft Nose -->
+                                <div style="text-align: center; margin-bottom: var(--space-md);">
+                                    <div
+                                        style="width: 80px; height: 40px; background: var(--bg-gray); border-radius: 40px 40px 0 0; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                                        ✈
+                                    </div>
+                                    <div class="text-xs text-muted" style="margin-top: 4px;">Đầu máy bay</div>
+                                </div>
+
+                                <!-- Seat Map -->
+                                <div class="seat-map">
+                                    <!-- Column Headers -->
+                                    <div class="seat-row" style="margin-bottom: var(--space-sm);">
+                                        <div class="seat" style="background: none; border: none; font-weight: 600;">A
+                                        </div>
+                                        <div class="seat" style="background: none; border: none; font-weight: 600;">B
+                                        </div>
+                                        <div class="seat" style="background: none; border: none; font-weight: 600;">C
+                                        </div>
+                                        <div class="seat-aisle"></div>
+                                        <div class="seat" style="background: none; border: none; font-weight: 600;">D
+                                        </div>
+                                        <div class="seat" style="background: none; border: none; font-weight: 600;">E
+                                        </div>
+                                        <div class="seat" style="background: none; border: none; font-weight: 600;">F
+                                        </div>
+                                    </div>
+
+                                    <!-- Business Class - Rows 1-3 -->
+                                    <div
+                                        style="background: rgba(0,0,0,0.03); padding: var(--space-sm); border-radius: var(--radius-sm); margin-bottom: var(--space-sm);">
+                                        <div class="text-xs text-center text-muted"
+                                            style="margin-bottom: var(--space-xs);">Business Class (+1.500.000₫)</div>
+
+                                        <!-- Row 1 -->
+                                        <div class="seat-row">
+                                            <div class="seat seat-taken" data-seat="1A">1A</div>
+                                            <div class="seat" data-seat="1B">1B</div>
+                                            <div class="seat seat-taken" data-seat="1C">1C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                1</div>
+                                            <div class="seat" data-seat="1D">1D</div>
+                                            <div class="seat seat-taken" data-seat="1E">1E</div>
+                                            <div class="seat" data-seat="1F">1F</div>
+                                        </div>
+
+                                        <!-- Row 2 -->
+                                        <div class="seat-row">
+                                            <div class="seat" data-seat="2A">2A</div>
+                                            <div class="seat seat-taken" data-seat="2B">2B</div>
+                                            <div class="seat" data-seat="2C">2C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                2</div>
+                                            <div class="seat" data-seat="2D">2D</div>
+                                            <div class="seat" data-seat="2E">2E</div>
+                                            <div class="seat seat-taken" data-seat="2F">2F</div>
+                                        </div>
+
+                                        <!-- Row 3 -->
+                                        <div class="seat-row">
+                                            <div class="seat seat-taken" data-seat="3A">3A</div>
+                                            <div class="seat seat-taken" data-seat="3B">3B</div>
+                                            <div class="seat" data-seat="3C">3C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                3</div>
+                                            <div class="seat" data-seat="3D">3D</div>
+                                            <div class="seat seat-taken" data-seat="3E">3E</div>
+                                            <div class="seat" data-seat="3F">3F</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Economy Class -->
+                                    <div style="padding: var(--space-sm);">
+                                        <div class="text-xs text-center text-muted"
+                                            style="margin-bottom: var(--space-xs);">Economy Class</div>
+
+                                        <!-- Rows 4-15 -->
+                                        <!-- Row 4 -->
+                                        <div class="seat-row">
+                                            <div class="seat" data-seat="4A">4A</div>
+                                            <div class="seat" data-seat="4B">4B</div>
+                                            <div class="seat seat-taken" data-seat="4C">4C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                4</div>
+                                            <div class="seat seat-taken" data-seat="4D">4D</div>
+                                            <div class="seat" data-seat="4E">4E</div>
+                                            <div class="seat" data-seat="4F">4F</div>
+                                        </div>
+
+                                        <!-- Row 5 -->
+                                        <div class="seat-row">
+                                            <div class="seat seat-taken" data-seat="5A">5A</div>
+                                            <div class="seat" data-seat="5B">5B</div>
+                                            <div class="seat" data-seat="5C">5C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                5</div>
+                                            <div class="seat" data-seat="5D">5D</div>
+                                            <div class="seat seat-taken" data-seat="5E">5E</div>
+                                            <div class="seat seat-taken" data-seat="5F">5F</div>
+                                        </div>
+
+                                        <!-- Row 6 -->
+                                        <div class="seat-row">
+                                            <div class="seat" data-seat="6A">6A</div>
+                                            <div class="seat seat-taken" data-seat="6B">6B</div>
+                                            <div class="seat seat-taken" data-seat="6C">6C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                6</div>
+                                            <div class="seat" data-seat="6D">6D</div>
+                                            <div class="seat" data-seat="6E">6E</div>
+                                            <div class="seat" data-seat="6F">6F</div>
+                                        </div>
+
+                                        <!-- Row 7 -->
+                                        <div class="seat-row">
+                                            <div class="seat seat-taken" data-seat="7A">7A</div>
+                                            <div class="seat seat-taken" data-seat="7B">7B</div>
+                                            <div class="seat" data-seat="7C">7C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                7</div>
+                                            <div class="seat seat-taken" data-seat="7D">7D</div>
+                                            <div class="seat" data-seat="7E">7E</div>
+                                            <div class="seat" data-seat="7F">7F</div>
+                                        </div>
+
+                                        <!-- Row 8 -->
+                                        <div class="seat-row">
+                                            <div class="seat" data-seat="8A">8A</div>
+                                            <div class="seat" data-seat="8B">8B</div>
+                                            <div class="seat seat-taken" data-seat="8C">8C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                8</div>
+                                            <div class="seat" data-seat="8D">8D</div>
+                                            <div class="seat seat-taken" data-seat="8E">8E</div>
+                                            <div class="seat seat-taken" data-seat="8F">8F</div>
+                                        </div>
+
+                                        <!-- Row 9 - Emergency Exit -->
+                                        <div class="seat-row"
+                                            style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
+                                            <div class="seat" data-seat="9A"
+                                                style="background: #FFF9C4; border-color: #FFD700;">9A</div>
+                                            <div class="seat seat-taken" data-seat="9B" style="background: #E0E0E0;">9B
+                                            </div>
+                                            <div class="seat" data-seat="9C"
+                                                style="background: #FFF9C4; border-color: #FFD700;">9C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: #E65100;">
+                                                🚪9</div>
+                                            <div class="seat" data-seat="9D"
+                                                style="background: #FFF9C4; border-color: #FFD700;">9D</div>
+                                            <div class="seat" data-seat="9E"
+                                                style="background: #FFF9C4; border-color: #FFD700;">9E</div>
+                                            <div class="seat seat-taken" data-seat="9F" style="background: #E0E0E0;">9F
+                                            </div>
+                                        </div>
+
+                                        <!-- Row 10 -->
+                                        <div class="seat-row">
+                                            <div class="seat" data-seat="10A">10A</div>
+                                            <div class="seat seat-taken" data-seat="10B">10B</div>
+                                            <div class="seat" data-seat="10C">10C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                10</div>
+                                            <div class="seat seat-taken" data-seat="10D">10D</div>
+                                            <div class="seat" data-seat="10E">10E</div>
+                                            <div class="seat" data-seat="10F">10F</div>
+                                        </div>
+
+                                        <!-- Row 11 -->
+                                        <div class="seat-row">
+                                            <div class="seat seat-taken" data-seat="11A">11A</div>
+                                            <div class="seat" data-seat="11B">11B</div>
+                                            <div class="seat" data-seat="11C">11C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                11</div>
+                                            <div class="seat" data-seat="11D">11D</div>
+                                            <div class="seat seat-taken" data-seat="11E">11E</div>
+                                            <div class="seat seat-taken" data-seat="11F">11F</div>
+                                        </div>
+
+                                        <!-- Row 12 -->
+                                        <div class="seat-row">
+                                            <div class="seat" data-seat="12A">12A</div>
+                                            <div class="seat" data-seat="12B">12B</div>
+                                            <div class="seat seat-taken" data-seat="12C">12C</div>
+                                            <div class="seat-aisle"
+                                                style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted);">
+                                                12</div>
+                                            <div class="seat seat-taken" data-seat="12D">12D</div>
+                                            <div class="seat" data-seat="12E">12E</div>
+                                            <div class="seat" data-seat="12F">12F</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Aircraft Tail -->
+                                <div style="text-align: center; margin-top: var(--space-md);">
+                                    <div class="text-xs text-muted" style="margin-bottom: 4px;">Đuôi máy bay</div>
+                                    <div
+                                        style="width: 60px; height: 30px; background: var(--bg-gray); border-radius: 0 0 30px 30px; margin: 0 auto;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booking Summary -->
+                    <div style="width: 350px; flex-shrink: 0;">
+                        <div class="card" style="position: sticky; top: 80px;">
+                            <div class="card-header">
+                                <h3 style="margin: 0;">Tóm tắt đặt chỗ</h3>
+                            </div>
+                            <div class="card-body">
+                                <!-- Flight Info -->
+                                <div style="margin-bottom: var(--space-lg);">
+                                    <div class="text-sm font-medium">Chuyến đi</div>
+                                    <div
+                                        style="display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-sm); padding: var(--space-md); background: var(--bg-light); border-radius: var(--radius-sm);">
+                                        <div>
+                                            <div class="font-bold">06:00</div>
+                                            <div class="text-xs text-muted">HAN</div>
+                                        </div>
+                                        <div style="flex: 1; text-align: center;">
+                                            <div class="text-xs text-muted">2h 10m</div>
+                                            <div style="height: 1px; background: var(--border-color); margin: 4px 0;">
+                                            </div>
+                                            <div class="text-xs">VN123</div>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold">08:10</div>
+                                            <div class="text-xs text-muted">SGN</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-muted" style="margin-top: var(--space-xs);">Thứ 2,
+                                        20/01/2026</div>
+                                </div>
+
+                                <!-- Selected Seats -->
+                                <div style="margin-bottom: var(--space-lg);">
+                                    <div class="text-sm font-medium" style="margin-bottom: var(--space-sm);">Ghế đã chọn
+                                    </div>
+                                    <div class="selected-seats-summary"
+                                        style="padding: var(--space-md); background: var(--bg-light); border-radius: var(--radius-sm);">
+                                        <span class="text-muted">Chưa chọn ghế</span>
+                                    </div>
+                                </div>
+
+                                <!-- Passengers -->
+                                <div style="margin-bottom: var(--space-lg);">
+                                    <div class="text-sm font-medium" style="margin-bottom: var(--space-sm);">Hành khách
+                                    </div>
+                                    <div class="text-secondary">1 Người lớn</div>
+                                </div>
+
+                                <!-- Price Breakdown -->
+                                <div style="border-top: 1px solid var(--border-color); padding-top: var(--space-md);">
+                                    <div
+                                        style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                                        <span class="text-secondary">Giá vé cơ bản</span>
+                                        <span>1.200.000₫</span>
+                                    </div>
+                                    <div
+                                        style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                                        <span class="text-secondary">Thuế & phí</span>
+                                        <span>150.000₫</span>
+                                    </div>
+                                    <div
+                                        style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                                        <span class="text-secondary">Phí chọn ghế</span>
+                                        <span id="seat-fee">0₫</span>
+                                    </div>
+                                    <div
+                                        style="display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--border-color);">
+                                        <span>Tổng cộng</span>
+                                        <span id="total-price">1.350.000₫</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <a href="passenger-info.html" class="btn btn-primary btn-block btn-lg">
+                                    Tiếp tục →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                © 2026 SkyBooker. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/wireframe.js"></script>
+</body>
+
+</html>
